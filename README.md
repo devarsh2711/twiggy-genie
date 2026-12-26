@@ -3,6 +3,10 @@
 Food ordering by chat, for round 2 of India AI Open (AI Engineer, Build). There is a commerce backend for Twiggy, an MCP
 server on top of it, and Genie, a web agent that orders through that same MCP server.
 
+Entry by Devarsh ([@devarsh2711](https://github.com/devarsh2711)). I set the direction, deployed it, set up the
+database and monitoring, connected the Claude app to the MCP server and tested it. Claude wrote most of the code;
+see the AI usage log below.
+
 - App: https://twiggy-genie-ffm1.onrender.com
 - MCP endpoint: `https://twiggy-genie-ffm1.onrender.com/mcp`
 - Safety Lab: https://twiggy-genie-ffm1.onrender.com/#lab
