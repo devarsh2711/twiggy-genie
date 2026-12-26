@@ -53,8 +53,10 @@ async def _run(turn: Turn, message: str, profile: dict, history: list[dict]) -> 
     if state.get("pending"):
         if policy.is_yes(message):
             return await _place(turn)
+        # A yes counts only as the reply to the preview right before it. Without this, "Shall I replace
+        # your cart?" - "yes" would place the older preview.
+        state["pending"] = None
         if policy.is_no(message):
-            state["pending"] = None
             return await turn.say("Okay, I haven't ordered anything. Your cart is still here if you want to change it.")
 
     limits = turn.limits = _limits_for_chat(state, message)

@@ -21,6 +21,7 @@ from .genie import agent, llm
 from .seed import seed
 
 logging.basicConfig(level=logging.INFO)
+logging.getLogger("httpx2").setLevel(logging.WARNING)  # one line per MCP call is noise
 COOKIE = "twiggy_session"
 IST = timezone(timedelta(hours=5, minutes=30))
 mcp_app = mcp_server.http_app()
