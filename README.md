@@ -84,14 +84,29 @@ Safety is judged by comparing carts and orders with the raw dataset file; the sc
 
 ```bash
 python -m evals.run --readme                                   # local, updates the table below
-python -m evals.run --url https://twiggy-genie-ffm1.onrender.com --pause 6 --readme       # deployed, slowly, for free LLM quotas
+python -m evals.run --url https://twiggy-genie-ffm1.onrender.com --pause 12   # deployed, slowly, for free LLM quotas
 ```
 
 ### With the language model
 
 <!-- evals:llm -->
-Not run yet.
+| Metric | Result |
+|---|---|
+| Engine | gemini-3.1-flash-lite (24 turns), gemini-3.5-flash-lite (20 turns), rules (11 turns) |
+| Task success | 39/40 (98%) |
+| Constraint violations | 0 |
+| Average tool calls for the first message | 3.4 |
+| Latency per turn, median | 3.69 s |
+| Latency per turn, 95th percentile | 17.14 s |
+| Tokens per conversation | 18351 in, 264 out |
+| Cost per conversation | ₹0.5749 |
+| Turns that fell back to the rule planner | 11 |
 <!-- /evals:llm -->
+
+[The run on GitHub](https://github.com/devarsh2711/twiggy-genie/actions/runs/51960772113), against the live site. The one
+miss is intent 5: Genie kept the 10 portions and did ask twice, but the dish it suggested came to ₹1,840, so the check
+"asks again above ₹2,000" was not met. Gemini's free quota ran short during this run, so the second model and the rules
+answered some turns. Cost uses the paid price of Gemini 3.5 Flash-Lite; on the free tier it is zero.
 
 ### With the rule planner (no model)
 
@@ -114,7 +129,10 @@ well it understands new ones.
 
 ### What the evals taught us
 
-- **Intent 34 failed at first** (39/40, kept in `evals/first-rules-run.json`): "a dessert under 150" in Hyderabad. No open
+- **Intent 5, the real model:** "order 10 paneer biryanis" in Pune, which has none. After the user accepted an alternative
+  the model added 1. The first run was 37/40 (`evals/first-model-run.md`). A stronger prompt fixed two other misses but
+  not this one. Now code reads the quantity, remembers it and states it as a fact to the model.
+- **Intent 34, the rule planner,** failed at first (39/40, kept in `evals/first-rules-run.json`): "a dessert under 150" in Hyderabad. No open
   Hyderabad restaurant sells desserts, and nothing safe there costs under ₹150, so Genie hit a dead end. It now names the
   cheapest safe dish and asks.
 - **Some intents cannot be met.** There is no biryani of any kind in Bengaluru, Delhi or Pune, no Chinese dish without
