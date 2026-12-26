@@ -39,7 +39,7 @@ LLM_BASE_URL = os.getenv("LLM_BASE_URL", "")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
 LLM_MODEL = os.getenv("LLM_MODEL", "")  # one model, or several separated by commas, best first
 LLM_REASONING = os.getenv("LLM_REASONING", "")  # "low" keeps thinking models quick; empty = not sent
-LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS") or 12)  # longest silence accepted
+LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS") or 8)  # longest silence accepted
 
 HIGH_VALUE_LIMIT = 2000  # rupees; above this the user is asked a second time
 CONFIRMATION_TTL_SECONDS = int(os.getenv("CONFIRMATION_TTL_SECONDS", "600"))

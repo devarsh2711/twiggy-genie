@@ -94,8 +94,9 @@ a row. Ordering is not easy to undo, so it always asks.
 ### Slow models
 
 On the first live day Gemini 3.8 Flash did not answer at all, and users waited 80 seconds for the
-fallback. Now a model may be silent for 12 seconds; then the next one in `LLM_MODEL` is tried, and after that the rule
+fallback. Now a model may be silent for 8 seconds; then the next one in `LLM_MODEL` is tried, and after that the rule
 planner. A model that failed is skipped for a minute, so the next user does not wait for it too.
+Only the two Flash-Lite models are listed. The larger Flash models never answered on the free tier and only added waiting.
 
 ## Prompt injection
 

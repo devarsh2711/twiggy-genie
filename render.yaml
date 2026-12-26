@@ -12,6 +12,7 @@ services:
       - { key: PYTHON_VERSION, value: 3.13.5 }
       - { key: DATABASE_URL, sync: false } # a Neon or Supabase connection string
       - { key: LLM_BASE_URL, value: "https://generativelanguage.googleapis.com/v1beta/openai/" }
-      - { key: LLM_MODEL, value: "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash" }
+      - { key: LLM_MODEL, value: "gemini-3.5-flash-lite,gemini-3.1-flash-lite" }
+      - { key: LLM_TIMEOUT_SECONDS, value: "8" }
       - { key: LLM_REASONING, value: low }
       - { key: LLM_API_KEY, sync: false }
