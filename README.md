@@ -26,6 +26,27 @@ Some behaviour that is easy to miss:
 - In a group order, one friend's allergy blocks that ingredient for the whole table. Diet stays personal.
 - It understands limits in Hinglish ("250 ke andar, moongfali mat dalna"), and there is voice input in Chrome.
 
+## Demo access
+
+No login is needed: open the app, pick a diet, city and allergies, and press **Start ordering**. That makes a guest account
+with its own cart and orders. You can also sign up with any email and a password of 8 characters. For MCP, see the next
+section.
+
+## Feature status
+
+| | Feature | Status |
+|---|---|---|
+| M1 | Sign up, log in, profile (address, diet, allergens, budget) | Done |
+| M2 | Search filters, ETA, menus, carts, order lifecycle, closed restaurants | Done |
+| M3 | MCP server at `/mcp`, typed schemas, per-user auth; used from Claude and MCP Inspector | Done |
+| M4 | Genie: multi-turn edits, one clarifying question, preview and yes | Done |
+| M5 | Allergen, diet, ₹2,000 and injection guardrails in code | Done |
+| M6 | Evals on all 40 intents | Done, 39/40 with Gemini |
+| G1 | Streaming replies with tool trace | Done |
+| G2 | "My usual" from past orders | Done |
+| G3 | Live tracking in the chat (SSE) | Done |
+| Bonus | Group orders by link, voice, Hinglish, suggestions by time of day | Done; voice depends on the browser |
+
 ## Getting a test token
 
 ```bash
