@@ -41,7 +41,8 @@ _BUDGET = [
 _ETA = re.compile(
     r"\b(?:arrives?\s+)?(?:in|within|under|by)?\s*(\d{1,3})\s*(?:minutes?|mins?)(?:\s+(?:me|mein))?\b", re.I
 )
-_MILD = re.compile(r"\b(?:less spicy|not (?:too )?spicy|mild|light|kam (?:mirchi|teekha)|no spice)\b", re.I)
+_MILD = re.compile(r"\b(?:not (?:too )?spicy|mild|light|no spice)\b", re.I)
+_MILDER = re.compile(r"\b(?:less spicy|milder|kam (?:mirchi|teekha|tikha))\b", re.I)
 _SPICY = re.compile(r"\b(?:spicy|spiciest|teekha|tikha|hot and spicy|extra hot|masaledar|chatpata)\b", re.I)
 
 
@@ -53,6 +54,7 @@ class Limits:
     max_eta: int | None = None
     min_spice: int | None = None
     max_spice: int | None = None
+    milder: bool = False  # "less spicy": less than what is in the cart, or mild if there is no cart
     rest: str = ""  # the message without the parts already understood
     stated: bool = False  # this message stated a limit (as opposed to one remembered from earlier)
 
@@ -83,7 +85,9 @@ def read_limits(message: str) -> Limits:
             break
     if match := take(_ETA):
         found.max_eta = int(match.group(1))
-    if take(_MILD):
+    if take(_MILDER):
+        found.milder = True
+    elif take(_MILD):
         found.max_spice = 1
     elif take(_SPICY):
         found.min_spice = 3

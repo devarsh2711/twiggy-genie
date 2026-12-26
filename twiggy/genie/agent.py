@@ -61,6 +61,8 @@ async def _run(turn: Turn, message: str, profile: dict, history: list[dict]) -> 
 
     limits = turn.limits = _limits_for_chat(state, message)
     await turn.call("view_cart")
+    if limits.milder and not turn.cart["items"]:
+        limits.milder, limits.max_spice = False, 1  # nothing to compare with, so take it as "mild"
     if turn.cart["items"] and policy.is_checkout(message):
         return await turn.say(_preview_text(await turn.call("preview_order"), False))
     has_context = bool(turn.cart["items"] or state.get("offers"))

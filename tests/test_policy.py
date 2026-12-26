@@ -48,6 +48,7 @@ def test_limits_from_the_brief():
         ("non-veg biryani", {"diet": None}),
         ("I'm not vegetarian", {"diet": None}),
         ("something not too spicy", {"max_spice": 1, "min_spice": None}),
+        ("swap it for something less spicy", {"max_spice": None, "min_spice": None, "milder": True}),
         ("dinner for 100 people under 5000", {"max_total": 5000}),
     ],
 )

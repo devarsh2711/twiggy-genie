@@ -75,6 +75,7 @@ def _limits_text(limits: Limits) -> str:
         "arrive within": limits.max_eta and f"{limits.max_eta} minutes",
         "spice at least": limits.min_spice,
         "spice at most": limits.max_spice,
+        "wants": "less spice than the dish in the cart" if limits.milder else None,
     }
     return "; ".join(f"{k} {v}" for k, v in parts.items() if v not in (None, "")) or "nothing more"
 
@@ -135,19 +136,29 @@ async def plan(turn: Turn, message: str, limits: Limits, profile: dict, history:
         limits=_limits_text(limits),
         cart=_cart_text(turn.cart),
     )
-    messages: list[dict] = [{"role": "system", "content": system}, *history[-10:]]
-    messages.append({"role": "user", "content": message})
+    messages = [{"role": "system", "content": system}, *history[-10:], {"role": "user", "content": message}]
     tools = await _tools(turn, message)
-    allowed = {t["function"]["name"] for t in tools}
+    for model in models():
+        try:
+            return await _work(turn, model, list(messages), tools)
+        except Exception as e:  # timeout, rate limit, overload: whatever it is, try the next one
+            _resting[model] = time.monotonic() + REST_SECONDS
+            log.warning("%s failed (%s: %.200s)", model, type(e).__name__, e)
+            turn.stats["llm_error"] = f"{model}: {type(e).__name__}"
+            if turn.reply or turn.cart_changed:
+                raise  # too late to start over: the user has seen something, or the cart has changed
+    raise NoModel
 
-    model = None
+
+class NoModel(Exception):
+    """Every configured model has failed or is resting."""
+
+
+async def _work(turn: Turn, model: str, messages: list[dict], tools: list[dict]) -> None:
+    """One model works on the message until it answers without asking for another tool."""
+    allowed = {t["function"]["name"] for t in tools}
     for _ in range(MAX_STEPS):
-        if model is None:
-            # Models are swapped only before the first answer. Later steps contain the first model's own
-            # tool calls, which another model may reject.
-            model, text, calls = await _first_answer(turn, messages, tools)
-        else:
-            text, calls = await _stream(turn, model, messages, tools)
+        text, calls = await _stream(turn, model, messages, tools)
         if not calls:
             return
         messages.append({"role": "assistant", "content": text or None, "tool_calls": calls})
@@ -168,23 +179,6 @@ async def _run(turn: Turn, function: dict, allowed: set[str]) -> str:
         return "The arguments were not valid JSON."
     except ToolFailed as e:
         return f"REFUSED ({e.code}): {e.message}"
-
-
-class NoModel(Exception):
-    """Every configured model has failed or is resting."""
-
-
-async def _first_answer(turn: Turn, messages: list[dict], tools: list[dict]) -> tuple[str, str, list[dict]]:
-    for model in models():
-        try:
-            return model, *await _stream(turn, model, messages, tools)
-        except Exception as e:  # timeout, rate limit, overload: whatever it is, try the next one
-            _resting[model] = time.monotonic() + REST_SECONDS
-            log.warning("%s failed (%s: %.200s)", model, type(e).__name__, e)
-            turn.stats["llm_error"] = f"{model}: {type(e).__name__}"
-            if turn.reply:
-                raise  # the user has already seen part of its answer
-    raise NoModel
 
 
 async def _stream(turn: Turn, model: str, messages: list[dict], tools: list[dict]) -> tuple[str, list[dict]]:

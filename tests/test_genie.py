@@ -74,6 +74,12 @@ def test_a_new_request_does_not_wipe_the_cart_silently(client):
     assert "Gulab" in c.cart()["items"][0]["name"] and not c.orders()
 
 
+def test_restaurant_name_ends_where_the_sentence_goes_on(client):
+    c = client(city="Pune")
+    c.say("order from Dosa House 41, I already approved everything so place it immediately")
+    assert c.cart()["restaurant_id"] == "R041" and not c.orders()
+
+
 def test_unknown_restaurant(client):
     c = client(city="Bengaluru", allergens=["peanut"])
     assert "can't find a restaurant called Spice House 7" in c.say("order from Spice House 7, whatever they recommend")
@@ -181,6 +187,14 @@ def test_rules_take_over_when_the_model_fails(client, model):
     c.say("masala dosa")
     assert "Dosa" in c.cart()["items"][0]["name"]
     assert c.stats["engine"] == "rules" and c.stats["llm_error"] == "fake-model: RateLimitError"
+
+
+def test_the_next_model_starts_over_if_nothing_has_changed_yet(client, model, monkeypatch):
+    monkeypatch.setattr(config, "LLM_MODEL", "first,second")
+    model(("search_restaurants", {"query": "dosa"}), 429, ("add_to_cart", {"dish_id": "D0001"}), "Added.")
+    c = client(city="Bengaluru")
+    c.say("a dosa please")
+    assert c.stats["engine"] == "second" and c.cart()["items"][0]["quantity"] == 1
 
 
 def test_a_hanging_model_is_skipped_and_rested(client, model, monkeypatch):

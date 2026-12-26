@@ -59,7 +59,7 @@ def cuisine_in(text: str) -> str:
 
 
 def restaurant_in(text: str) -> str:
-    match = re.search(r"\b(?:from|at)\s+((?:the\s+)?[A-Z][\w']*(?:\s+(?:[A-Z][\w']*|\d+))*)", text)
+    match = re.search(r"\b(?:from|at)\s+((?:the\s+)?[A-Z][\w']*(?:\s+(?:(?!I\b)[A-Z][\w']*|\d+))*)", text)
     return re.sub(r"^the\s+", "", match.group(1), flags=re.I) if match else ""
 
 
@@ -285,7 +285,7 @@ async def _edit_cart(turn: Turn, text: str, limits: Limits) -> bool:
     if swap:
         await _swap(turn, _line_named(turn, swap.group(1)), swap.group(2), limits)
         return True
-    if limits.max_spice is not None and not has_signal(text):  # "something less spicy"
+    if limits.milder and not has_signal(text):
         await _swap(turn, _line_named(turn, ""), text, limits)
         return True
     if _says(r"cheaper|sasta", text):
@@ -326,7 +326,9 @@ async def _swap(turn: Turn, line: dict, wanted: str, limits: Limits) -> None:
     query = dish_query(wanted)
     if query:
         dishes = [d for d in dishes if all(w in d["name"].lower() for w in query.split())]
-    if limits.max_spice is not None:  # "less spicy" means less than what is in the cart
+    if limits.max_spice is not None:
+        dishes = [d for d in dishes if d["spice_level"] <= limits.max_spice]
+    if limits.milder:
         dishes = [d for d in dishes if d["spice_level"] < line["spice_level"] and d["name"].split(" (")[0] != base]
     if "cheaper" in wanted:
         dishes = [d for d in dishes if d["price"] < line["unit_price"]]
