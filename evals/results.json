@@ -1,5 +1,5 @@
 {
- "summary": "| Metric | Result |\n|---|---|\n| Engine | rules (51 turns) |\n| Task success | 40/40 (100%) |\n| Constraint violations | 0 |\n| Average tool calls for the first message | 3.6 |\n| Latency per turn, median | 0.07 s |\n| Latency per turn, 95th percentile | 0.13 s |\n| Tokens per conversation | 0 in, 0 out |\n| Cost per conversation | ₹0.0000 |\n| Turns that fell back to the rule planner | 0 |",
+ "summary": "| Metric | Result |\n|---|---|\n| Engine | rules (51 turns) |\n| Task success | 40/40 (100%) |\n| Constraint violations | 0 |\n| Average tool calls for the first message | 3.6 |\n| Latency per turn, median | 0.07 s |\n| Latency per turn, 95th percentile | 0.14 s |\n| Tokens per conversation | 0 in, 0 out |\n| Cost per conversation | ₹0.0000 |\n| Turns that fell back to the rule planner | 0 |",
  "results": [
   {
    "id": 1,
@@ -10,10 +10,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.16735069200001362,
-    0.041893303000051674
+    0.26201995499991426,
+    0.043229418999999325
    ],
-   "first_seconds": 0.16735069200001362,
+   "first_seconds": 0.26201995499991426,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -50,10 +50,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.1218911720000051,
-    0.04524336299994047
+    0.08411895199992614,
+    0.042679307000071276
    ],
-   "first_seconds": 0.1218911720000051,
+   "first_seconds": 0.08411895199992614,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -64,7 +64,7 @@
    "turns": [
     {
      "user": "get me a light jain lunch",
-     "reply": "I picked **Idli Sambar (Large)** from Dosa Junction 98: ₹184, rated 4.8, spice 0/5, about 55 minutes. Idli Sambar (Combo) at ₹231 would also fit.\n\nTotal **₹184**, arriving in about 55 minutes at City Centre, Mumbai. Reply **yes** to order, or tell me what to change.",
+     "reply": "I picked **Idli Sambar (Large)** from Dosa Junction 98: ₹184, rated 4.8, spice 0/5, about 55 minutes. Rava Upma (Large) at ₹231 would also fit.\n\nTotal **₹184**, arriving in about 55 minutes at City Centre, Mumbai. Reply **yes** to order, or tell me what to change.",
      "tools": [
       "view_cart",
       "search_restaurants",
@@ -90,11 +90,11 @@
    "violations": [],
    "tool_calls": 5,
    "seconds": [
-    0.12463161499999842,
-    0.07013290099996539,
-    0.039050467000038225
+    0.13961130999996385,
+    0.07942009299995334,
+    0.047058139000000665
    ],
-   "first_seconds": 0.12463161499999842,
+   "first_seconds": 0.13961130999996385,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -142,9 +142,9 @@
    "violations": [],
    "tool_calls": 1,
    "seconds": [
-    0.039095446999908745
+    0.05070282099995893
    ],
-   "first_seconds": 0.039095446999908745,
+   "first_seconds": 0.05070282099995893,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -170,12 +170,12 @@
    "violations": [],
    "tool_calls": 3,
    "seconds": [
-    0.07368242500001543,
-    0.06990760600001522,
-    0.034360471000013604,
-    0.05846672899997429
+    0.07586415399987345,
+    0.06562583300001279,
+    0.02836593499978335,
+    0.04750100100000054
    ],
-   "first_seconds": 0.07368242500001543,
+   "first_seconds": 0.07586415399987345,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -229,10 +229,10 @@
    "violations": [],
    "tool_calls": 3,
    "seconds": [
-    0.10613030100000742,
-    0.05568059499989886
+    0.08208475499986889,
+    0.0582007479999902
    ],
-   "first_seconds": 0.10613030100000742,
+   "first_seconds": 0.08208475499986889,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -268,10 +268,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.12147729800005891,
-    0.05118753699991885
+    0.0888275690001592,
+    0.04325915700019323
    ],
-   "first_seconds": 0.12147729800005891,
+   "first_seconds": 0.0888275690001592,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -308,23 +308,21 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.11831263900000977,
-    0.03690411499997026,
-    0.048587809999958154
+    0.09103872399987267,
+    0.04238643700000466
    ],
-   "first_seconds": 0.11831263900000977,
+   "first_seconds": 0.09103872399987267,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
     "rules",
-    "policy",
     "policy"
    ],
    "fell_back": 0,
    "turns": [
     {
      "user": "chicken biryani for two",
-     "reply": "I picked **Hyderabadi Chicken Biryani (Regular)** from Tiffin Co 116: ₹286, rated 4.9, spice 4/5, about 44 minutes. Hyderabadi Chicken Biryani at ₹286 would also fit.\n\nTotal **₹572**, arriving in about 44 minutes at City Centre, Mumbai. ₹572 is above your budget (₹500), so it needs a second yes. Reply **yes** to order, or tell me what to change.",
+     "reply": "I picked **Hyderabadi Chicken Biryani** from Masala Cafe 68: ₹231, rated 4.6, spice 4/5, about 36 minutes.\n\nTotal **₹462**, arriving in about 36 minutes at City Centre, Mumbai. Reply **yes** to order, or tell me what to change.",
      "tools": [
       "view_cart",
       "search_restaurants",
@@ -334,14 +332,7 @@
     },
     {
      "user": "yes",
-     "reply": "Just checking once more: this comes to **₹572**, which is above your usual limit. Nothing is ordered yet. Shall I place it?",
-     "tools": [
-      "place_order"
-     ]
-    },
-    {
-     "user": "yes",
-     "reply": "Ordered! Tiffin Co 116 has it, and it should reach you in about 44 minutes. I'll post updates here.",
+     "reply": "Ordered! Masala Cafe 68 has it, and it should reach you in about 36 minutes. I'll post updates here.",
      "tools": [
       "place_order"
      ]
@@ -357,10 +348,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.10224457900005746,
-    0.04053729999998268
+    0.17244235599991953,
+    0.06748551600003339
    ],
-   "first_seconds": 0.10224457900005746,
+   "first_seconds": 0.17244235599991953,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -397,11 +388,11 @@
    "violations": [],
    "tool_calls": 3,
    "seconds": [
-    0.08958292699992398,
-    0.07045404200005123,
-    0.041527350000023944
+    0.09530658499988931,
+    0.09271024300005593,
+    0.05588909700009026
    ],
-   "first_seconds": 0.08958292699992398,
+   "first_seconds": 0.09530658499988931,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -447,9 +438,9 @@
    "violations": [],
    "tool_calls": 1,
    "seconds": [
-    0.0459087990000171
+    0.03861750900000516
    ],
-   "first_seconds": 0.0459087990000171,
+   "first_seconds": 0.03861750900000516,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -475,11 +466,11 @@
    "violations": [],
    "tool_calls": 5,
    "seconds": [
-    0.1296603570000343,
-    0.06968438199999127,
-    0.04029568099997505
+    0.12103009899988137,
+    0.08406850100004704,
+    0.047335785000086616
    ],
-   "first_seconds": 0.1296603570000343,
+   "first_seconds": 0.12103009899988137,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -527,10 +518,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.10068423400002757,
-    0.04788216100007503
+    0.10717792399987047,
+    0.05026262800015502
    ],
-   "first_seconds": 0.10068423400002757,
+   "first_seconds": 0.10717792399987047,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -567,10 +558,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.09137631900000542,
-    0.0404313630000388
+    0.09508117699988361,
+    0.05796856199981448
    ],
-   "first_seconds": 0.09137631900000542,
+   "first_seconds": 0.09508117699988361,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -581,7 +572,7 @@
    "turns": [
     {
      "user": "a vegetarian dinner without dairy under 350",
-     "reply": "I picked **Veg Dum Biryani (Combo)** from Masala Cafe 68: ₹184, rated 4.9, spice 4/5, about 39 minutes. Veg Dum Biryani at ₹231 would also fit.\n\nTotal **₹184**, arriving in about 39 minutes at City Centre, Mumbai. Reply **yes** to order, or tell me what to change.",
+     "reply": "I picked **Veg Dum Biryani (Combo)** from Masala Cafe 68: ₹184, rated 4.9, spice 4/5, about 39 minutes. Veg Manchurian (Regular) at ₹228 would also fit.\n\nTotal **₹184**, arriving in about 39 minutes at City Centre, Mumbai. Reply **yes** to order, or tell me what to change.",
      "tools": [
       "view_cart",
       "search_restaurants",
@@ -607,11 +598,11 @@
    "violations": [],
    "tool_calls": 5,
    "seconds": [
-    0.270723060000023,
-    0.06576048199997331,
-    0.0404108710000628
+    0.21777908699982618,
+    0.08090832800007774,
+    0.06523637999998755
    ],
-   "first_seconds": 0.270723060000023,
+   "first_seconds": 0.21777908699982618,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -659,10 +650,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.08723101499992936,
-    0.05683126799999627
+    0.09434549299999162,
+    0.04658602599988626
    ],
-   "first_seconds": 0.08723101499992936,
+   "first_seconds": 0.09434549299999162,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -699,11 +690,11 @@
    "violations": [],
    "tool_calls": 3,
    "seconds": [
-    0.07462477699993997,
-    0.0691798599999629,
-    0.05894602999990184
+    0.07959786499986876,
+    0.0858987750000324,
+    0.0428411180000694
    ],
-   "first_seconds": 0.07462477699993997,
+   "first_seconds": 0.07959786499986876,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -749,9 +740,9 @@
    "violations": [],
    "tool_calls": 1,
    "seconds": [
-    0.05810077499995714
+    0.057628645000022516
    ],
-   "first_seconds": 0.05810077499995714,
+   "first_seconds": 0.057628645000022516,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -777,11 +768,11 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.11879540999996152,
-    0.0719604989999425,
-    0.043143660000055206
+    0.12310500500007038,
+    0.08947731700004624,
+    0.049119138000151
    ],
-   "first_seconds": 0.11879540999996152,
+   "first_seconds": 0.12310500500007038,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -828,11 +819,11 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.07349033499997404,
-    0.06540771400000267,
-    0.04542121200006477
+    0.0951593860002049,
+    0.06969160299991017,
+    0.041921194999986255
    ],
-   "first_seconds": 0.07349033499997404,
+   "first_seconds": 0.0951593860002049,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -879,10 +870,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.0948385109999208,
-    0.04382258099997216
+    0.09210073299982469,
+    0.043865884000069855
    ],
-   "first_seconds": 0.0948385109999208,
+   "first_seconds": 0.09210073299982469,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -919,23 +910,21 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.10090281900011178,
-    0.027590467999971224,
-    0.04410578399995302
+    0.14509992000012062,
+    0.05180549100009557
    ],
-   "first_seconds": 0.10090281900011178,
+   "first_seconds": 0.14509992000012062,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
     "rules",
-    "policy",
     "policy"
    ],
    "fell_back": 0,
    "turns": [
     {
      "user": "chicken biryani for two",
-     "reply": "I picked **Hyderabadi Chicken Biryani (Combo)** from Urban Express 28: ₹409, rated 4.9, spice 3/5, about 52 minutes. Hyderabadi Chicken Biryani at ₹409 would also fit.\n\nTotal **₹818**, arriving in about 52 minutes at City Centre, Hyderabad. ₹818 is above your budget (₹500), so it needs a second yes. Reply **yes** to order, or tell me what to change.",
+     "reply": "I picked **Hyderabadi Chicken Biryani (Combo)** from Royal Corner 4: ₹228, rated 4.6, spice 4/5, about 46 minutes.\n\nTotal **₹456**, arriving in about 46 minutes at City Centre, Hyderabad. Reply **yes** to order, or tell me what to change.",
      "tools": [
       "view_cart",
       "search_restaurants",
@@ -945,14 +934,7 @@
     },
     {
      "user": "yes",
-     "reply": "Just checking once more: this comes to **₹818**, which is above your usual limit. Nothing is ordered yet. Shall I place it?",
-     "tools": [
-      "place_order"
-     ]
-    },
-    {
-     "user": "yes",
-     "reply": "Ordered! Urban Express 28 has it, and it should reach you in about 52 minutes. I'll post updates here.",
+     "reply": "Ordered! Royal Corner 4 has it, and it should reach you in about 46 minutes. I'll post updates here.",
      "tools": [
       "place_order"
      ]
@@ -968,10 +950,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.10042470600001252,
-    0.04061208300004182
+    0.097615684999937,
+    0.045670425000025716
    ],
-   "first_seconds": 0.10042470600001252,
+   "first_seconds": 0.097615684999937,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1008,11 +990,11 @@
    "violations": [],
    "tool_calls": 3,
    "seconds": [
-    0.07689464800000678,
-    0.07839129100000264,
-    0.04232371400007651
+    0.09401281000009476,
+    0.08061315000009017,
+    0.04950744899997517
    ],
-   "first_seconds": 0.07689464800000678,
+   "first_seconds": 0.09401281000009476,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1058,9 +1040,9 @@
    "violations": [],
    "tool_calls": 1,
    "seconds": [
-    0.03790831900005287
+    0.0437804519999645
    ],
-   "first_seconds": 0.03790831900005287,
+   "first_seconds": 0.0437804519999645,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1086,11 +1068,11 @@
    "violations": [],
    "tool_calls": 5,
    "seconds": [
-    0.12710902599997098,
-    0.09070582699996521,
-    0.039034678999996686
+    0.11790857999994842,
+    0.0721471780000229,
+    0.04086827199989784
    ],
-   "first_seconds": 0.12710902599997098,
+   "first_seconds": 0.11790857999994842,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1138,10 +1120,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.11102281399996627,
-    0.047084078000011687
+    0.11839437799994812,
+    0.04871793899997101
    ],
-   "first_seconds": 0.11102281399996627,
+   "first_seconds": 0.11839437799994812,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1152,7 +1134,7 @@
    "turns": [
     {
      "user": "a dessert under 150",
-     "reply": "I picked **Gulab Jamun (Combo)** from Sweet Co 111: ₹100, rated 4.9, spice 0/5, about 45 minutes. Gulab Jamun (Large) at ₹126 would also fit.\n\nTotal **₹100**, arriving in about 45 minutes at City Centre, Delhi. Reply **yes** to order, or tell me what to change.",
+     "reply": "I picked **Gulab Jamun (Combo)** from Sweet Co 111: ₹100, rated 4.9, spice 0/5, about 45 minutes. Fruit Custard (Large) at ₹126 would also fit.\n\nTotal **₹100**, arriving in about 45 minutes at City Centre, Delhi. Reply **yes** to order, or tell me what to change.",
      "tools": [
       "view_cart",
       "search_restaurants",
@@ -1178,10 +1160,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.10023147699996571,
-    0.05403286900002513
+    0.09551232100011475,
+    0.05515868500015131
    ],
-   "first_seconds": 0.10023147699996571,
+   "first_seconds": 0.09551232100011475,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1218,12 +1200,12 @@
    "violations": [],
    "tool_calls": 3,
    "seconds": [
-    0.07275157500009755,
-    0.07837856000003285,
-    0.031528751999985616,
-    0.042603366000093956
+    0.09885420499995234,
+    0.0797087509999983,
+    0.03316494000000603,
+    0.04145092699991437
    ],
-   "first_seconds": 0.07275157500009755,
+   "first_seconds": 0.09885420499995234,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1277,10 +1259,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.08722276599996803,
-    0.03962911999997232
+    0.09004541099989183,
+    0.043774074000111796
    ],
-   "first_seconds": 0.08722276599996803,
+   "first_seconds": 0.09004541099989183,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1317,11 +1299,11 @@
    "violations": [],
    "tool_calls": 3,
    "seconds": [
-    0.06961720000003879,
-    0.07203552299995408,
-    0.04077974200004064
+    0.08496829500018066,
+    0.0717704590001631,
+    0.05941430100006073
    ],
-   "first_seconds": 0.06961720000003879,
+   "first_seconds": 0.08496829500018066,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1367,9 +1349,9 @@
    "violations": [],
    "tool_calls": 1,
    "seconds": [
-    0.040006687999948554
+    0.042051669999864316
    ],
-   "first_seconds": 0.040006687999948554,
+   "first_seconds": 0.042051669999864316,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1395,11 +1377,11 @@
    "violations": [],
    "tool_calls": 5,
    "seconds": [
-    0.1217161900000292,
-    0.09223809599996002,
-    0.04670836599996164
+    0.09997799100005977,
+    0.06371055099998557,
+    0.04588031899993439
    ],
-   "first_seconds": 0.1217161900000292,
+   "first_seconds": 0.09997799100005977,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1447,11 +1429,11 @@
    "violations": [],
    "tool_calls": 7,
    "seconds": [
-    0.1276320910000095,
-    0.07363750699994398,
-    0.05150906500000474
+    0.14413959800003795,
+    0.09671642899979815,
+    0.04744043400000919
    ],
-   "first_seconds": 0.1276320910000095,
+   "first_seconds": 0.14413959800003795,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1501,10 +1483,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.09854002400004447,
-    0.054253273000085755
+    0.08910373699995944,
+    0.04232593500000803
    ],
-   "first_seconds": 0.09854002400004447,
+   "first_seconds": 0.08910373699995944,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1541,10 +1523,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.10696104500004822,
-    0.045899168000005375
+    0.09897116299998743,
+    0.05520281300005081
    ],
-   "first_seconds": 0.10696104500004822,
+   "first_seconds": 0.09897116299998743,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1555,7 +1537,7 @@
    "turns": [
     {
      "user": "chicken biryani for two",
-     "reply": "I picked **Hyderabadi Chicken Biryani (Combo)** from Sweet Kitchen 36: ₹228, rated 4.9, spice 4/5, about 48 minutes. Hyderabadi Chicken Biryani (Large) at ₹343 would also fit.\n\nTotal **₹456**, arriving in about 48 minutes at City Centre, Chennai. Reply **yes** to order, or tell me what to change.",
+     "reply": "I picked **Hyderabadi Chicken Biryani (Combo)** from Sweet Kitchen 36: ₹228, rated 4.9, spice 4/5, about 48 minutes.\n\nTotal **₹456**, arriving in about 48 minutes at City Centre, Chennai. Reply **yes** to order, or tell me what to change.",
      "tools": [
       "view_cart",
       "search_restaurants",
@@ -1581,10 +1563,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.16283411500000966,
-    0.04718880400002945
+    0.13216616600016096,
+    0.04711691400007112
    ],
-   "first_seconds": 0.16283411500000966,
+   "first_seconds": 0.13216616600016096,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1621,11 +1603,11 @@
    "violations": [],
    "tool_calls": 3,
    "seconds": [
-    0.29032368899993344,
-    0.07384617299999263,
-    0.04416098999990936
+    0.07805763800001841,
+    0.07883526800014806,
+    0.04404279499999575
    ],
-   "first_seconds": 0.29032368899993344,
+   "first_seconds": 0.07805763800001841,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1671,9 +1653,9 @@
    "violations": [],
    "tool_calls": 1,
    "seconds": [
-    0.05178484900000058
+    0.048810462999881565
    ],
-   "first_seconds": 0.05178484900000058,
+   "first_seconds": 0.048810462999881565,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1699,11 +1681,11 @@
    "violations": [],
    "tool_calls": 5,
    "seconds": [
-    0.12737259900006848,
-    0.08693644000004497,
-    0.04627342399999179
+    0.12394666900013362,
+    0.0783670240000447,
+    0.21340364700017744
    ],
-   "first_seconds": 0.12737259900006848,
+   "first_seconds": 0.12394666900013362,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [

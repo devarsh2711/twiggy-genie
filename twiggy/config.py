@@ -38,8 +38,6 @@ INTERNAL_MCP_URL = os.getenv("INTERNAL_MCP_URL", f"http://127.0.0.1:{PORT}/mcp")
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
 LLM_MODEL = os.getenv("LLM_MODEL", "")
-LLM_PRICE_IN = float(os.getenv("LLM_PRICE_IN") or 0)
-LLM_PRICE_OUT = float(os.getenv("LLM_PRICE_OUT") or 0)
 
 HIGH_VALUE_LIMIT = 2000  # rupees; above this the user is asked a second time
 CONFIRMATION_TTL_SECONDS = int(os.getenv("CONFIRMATION_TTL_SECONDS", "600"))

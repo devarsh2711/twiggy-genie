@@ -183,6 +183,14 @@ def report(results: list[dict], price_in: float, price_out: float) -> str:
     return "\n".join(lines)
 
 
+def update_readme(section: str, table: str) -> None:
+    """Replace the text between the markers, so the README always shows a real run."""
+    path = ROOT / "README.md"
+    start, end = f"<!-- evals:{section} -->", f"<!-- /evals:{section} -->"
+    before, rest = path.read_text().split(start)
+    path.write_text(f"{before}{start}\n{table}\n{end}{rest.split(end)[1]}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--url", default="http://localhost:8000")
@@ -192,6 +200,7 @@ def main() -> None:
     parser.add_argument("--price-out", type=float, default=0, help="rupees per million output tokens")
     parser.add_argument("--out", default=str(ROOT / "evals/results.json"))
     parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--readme", action="store_true", help="put the table in README.md")
     args = parser.parse_args()
 
     wanted = {int(i) for i in args.ids.split(",")} if args.ids else {i["id"] for i in INTENTS}
@@ -210,6 +219,9 @@ def main() -> None:
     table = report(results, args.price_in, args.price_out)
     Path(args.out).write_text(json.dumps({"summary": table, "results": results}, ensure_ascii=False, indent=1))
     print("\n" + table)
+    if args.readme:
+        used_model = any(e not in ("rules", "policy") for r in results for e in r["engines"])
+        update_readme("llm" if used_model else "rules", table)
 
 
 if __name__ == "__main__":
