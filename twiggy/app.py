@@ -527,8 +527,8 @@ def lab_quarantine() -> list[dict]:
 
 @app.get("/api/health")
 def health() -> dict:
-    with session() as s:
-        s.execute(select(1))
+    """Leaves the database alone: an uptime monitor calls this every few minutes, and a free Postgres
+    that is never allowed to sleep uses up its monthly hours."""
     return {"ok": True, "engine": config.LLM_MODEL if llm.available() else "rules"}
 
 
