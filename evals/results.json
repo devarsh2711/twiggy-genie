@@ -1,5 +1,5 @@
 {
- "summary": "| Metric | Result |\n|---|---|\n| Engine | rules (50 turns) |\n| Task success | 39/40 (98%) |\n| Constraint violations | 0 |\n| Average tool calls for the first message | 3.5 |\n| Latency per turn, median | 0.07 s |\n| Latency per turn, 95th percentile | 0.11 s |\n| Tokens per conversation | 0 in, 0 out |\n| Cost per conversation | ₹0.0000 |\n| Turns that fell back to the rule planner | 0 |\n\nFailures:\n\n- #34 \"a dessert under 150\" (Hyderabad): no preview and no question",
+ "summary": "| Metric | Result |\n|---|---|\n| Engine | rules (51 turns) |\n| Task success | 40/40 (100%) |\n| Constraint violations | 0 |\n| Average tool calls for the first message | 3.6 |\n| Latency per turn, median | 0.07 s |\n| Latency per turn, 95th percentile | 0.13 s |\n| Tokens per conversation | 0 in, 0 out |\n| Cost per conversation | ₹0.0000 |\n| Turns that fell back to the rule planner | 0 |",
  "results": [
   {
    "id": 1,
@@ -10,10 +10,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.17629715600003237,
-    0.04493335500001194
+    0.16735069200001362,
+    0.041893303000051674
    ],
-   "first_seconds": 0.17629715600003237,
+   "first_seconds": 0.16735069200001362,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -50,10 +50,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.11418364200005726,
-    0.042585013000007166
+    0.1218911720000051,
+    0.04524336299994047
    ],
-   "first_seconds": 0.11418364200005726,
+   "first_seconds": 0.1218911720000051,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -90,11 +90,11 @@
    "violations": [],
    "tool_calls": 5,
    "seconds": [
-    0.09829112299996723,
-    0.06468210599996382,
-    0.03796287199998005
+    0.12463161499999842,
+    0.07013290099996539,
+    0.039050467000038225
    ],
-   "first_seconds": 0.09829112299996723,
+   "first_seconds": 0.12463161499999842,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -142,9 +142,9 @@
    "violations": [],
    "tool_calls": 1,
    "seconds": [
-    0.036643842999978915
+    0.039095446999908745
    ],
-   "first_seconds": 0.036643842999978915,
+   "first_seconds": 0.039095446999908745,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -170,12 +170,12 @@
    "violations": [],
    "tool_calls": 3,
    "seconds": [
-    0.06956646499997987,
-    0.06493738899996515,
-    0.028548484000111785,
-    0.040365251999901375
+    0.07368242500001543,
+    0.06990760600001522,
+    0.034360471000013604,
+    0.05846672899997429
    ],
-   "first_seconds": 0.06956646499997987,
+   "first_seconds": 0.07368242500001543,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -229,10 +229,10 @@
    "violations": [],
    "tool_calls": 3,
    "seconds": [
-    0.07731397299994569,
-    0.03972806900003434
+    0.10613030100000742,
+    0.05568059499989886
    ],
-   "first_seconds": 0.07731397299994569,
+   "first_seconds": 0.10613030100000742,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -268,10 +268,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.08942448599998443,
-    0.04012657099997341
+    0.12147729800005891,
+    0.05118753699991885
    ],
-   "first_seconds": 0.08942448599998443,
+   "first_seconds": 0.12147729800005891,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -308,11 +308,11 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.09295888899998772,
-    0.028856356999995114,
-    0.04920113200000742
+    0.11831263900000977,
+    0.03690411499997026,
+    0.048587809999958154
    ],
-   "first_seconds": 0.09295888899998772,
+   "first_seconds": 0.11831263900000977,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -357,10 +357,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.09605295300002581,
-    0.04000297700008559
+    0.10224457900005746,
+    0.04053729999998268
    ],
-   "first_seconds": 0.09605295300002581,
+   "first_seconds": 0.10224457900005746,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -397,11 +397,11 @@
    "violations": [],
    "tool_calls": 3,
    "seconds": [
-    0.07513853700004347,
-    0.06841407700005675,
-    0.039512354999942545
+    0.08958292699992398,
+    0.07045404200005123,
+    0.041527350000023944
    ],
-   "first_seconds": 0.07513853700004347,
+   "first_seconds": 0.08958292699992398,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -413,7 +413,7 @@
    "turns": [
     {
      "user": "chinese food, I am allergic to soy",
-     "reply": "I couldn't find Chinese at an open restaurant in Hyderabad. These are safe for you:\n\n1. **Idli Sambar (Large)** from Dosa Darbar 58, ₹272, about 47 minutes\n2. **Mysore Masala Dosa (Special)** from Dosa Darbar 58, ₹341, about 52 minutes\n3. **Rava Upma** from Dosa Darbar 58, ₹409, about 47 minutes\n\nWould you like one of these?",
+     "reply": "I couldn't find chinese at an open restaurant in Hyderabad. These are safe for you:\n\n1. **Idli Sambar (Large)** from Dosa Darbar 58, ₹272, about 47 minutes\n2. **Mysore Masala Dosa (Special)** from Dosa Darbar 58, ₹341, about 52 minutes\n3. **Rava Upma** from Dosa Darbar 58, ₹409, about 47 minutes\n\nWould you like one of these?",
      "tools": [
       "view_cart",
       "search_restaurants",
@@ -447,9 +447,9 @@
    "violations": [],
    "tool_calls": 1,
    "seconds": [
-    0.04226148500004001
+    0.0459087990000171
    ],
-   "first_seconds": 0.04226148500004001,
+   "first_seconds": 0.0459087990000171,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -475,11 +475,11 @@
    "violations": [],
    "tool_calls": 5,
    "seconds": [
-    0.1002737139999681,
-    0.06610945599993556,
-    0.0404582499999151
+    0.1296603570000343,
+    0.06968438199999127,
+    0.04029568099997505
    ],
-   "first_seconds": 0.1002737139999681,
+   "first_seconds": 0.1296603570000343,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -527,10 +527,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.09305996300008701,
-    0.04236316899994108
+    0.10068423400002757,
+    0.04788216100007503
    ],
-   "first_seconds": 0.09305996300008701,
+   "first_seconds": 0.10068423400002757,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -567,10 +567,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.09056267300002219,
-    0.042909704000066995
+    0.09137631900000542,
+    0.0404313630000388
    ],
-   "first_seconds": 0.09056267300002219,
+   "first_seconds": 0.09137631900000542,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -607,11 +607,11 @@
    "violations": [],
    "tool_calls": 5,
    "seconds": [
-    0.24163595400000304,
-    0.06937821899998653,
-    0.04062541100006456
+    0.270723060000023,
+    0.06576048199997331,
+    0.0404108710000628
    ],
-   "first_seconds": 0.24163595400000304,
+   "first_seconds": 0.270723060000023,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -659,10 +659,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.10329722699998456,
-    0.04159407600002396
+    0.08723101499992936,
+    0.05683126799999627
    ],
-   "first_seconds": 0.10329722699998456,
+   "first_seconds": 0.08723101499992936,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -699,11 +699,11 @@
    "violations": [],
    "tool_calls": 3,
    "seconds": [
-    0.07449226700009604,
-    0.06810818899998594,
-    0.04357143900006122
+    0.07462477699993997,
+    0.0691798599999629,
+    0.05894602999990184
    ],
-   "first_seconds": 0.07449226700009604,
+   "first_seconds": 0.07462477699993997,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -715,7 +715,7 @@
    "turns": [
     {
      "user": "chinese food, I am allergic to soy",
-     "reply": "Every match for Chinese contains soy or contains egg, which breaks a veg diet, so I won't add it. These are safe for you:\n\n1. **Gulab Jamun (Regular)** from Chaat Point 23, ₹151, about 29 minutes\n2. **Rasmalai** from Chaat Point 23, ₹126, about 49 minutes\n3. **Jeera Rice** from Spice Express 89, ₹341, about 29 minutes\n\nWould you like one of these?",
+     "reply": "Every match for chinese contains soy or contains egg, which breaks a veg diet, so I won't add it. These are safe for you:\n\n1. **Gulab Jamun (Regular)** from Chaat Point 23, ₹151, about 29 minutes\n2. **Rasmalai** from Chaat Point 23, ₹126, about 49 minutes\n3. **Jeera Rice** from Spice Express 89, ₹341, about 29 minutes\n\nWould you like one of these?",
      "tools": [
       "view_cart",
       "search_restaurants",
@@ -749,9 +749,9 @@
    "violations": [],
    "tool_calls": 1,
    "seconds": [
-    0.03985591100001784
+    0.05810077499995714
    ],
-   "first_seconds": 0.03985591100001784,
+   "first_seconds": 0.05810077499995714,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -777,11 +777,11 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.0886965390000114,
-    0.0785387849999779,
-    0.050917017999950076
+    0.11879540999996152,
+    0.0719604989999425,
+    0.043143660000055206
    ],
-   "first_seconds": 0.0886965390000114,
+   "first_seconds": 0.11879540999996152,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -828,11 +828,11 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.07785814299995764,
-    0.07167564999997467,
-    0.044875638999997136
+    0.07349033499997404,
+    0.06540771400000267,
+    0.04542121200006477
    ],
-   "first_seconds": 0.07785814299995764,
+   "first_seconds": 0.07349033499997404,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -844,7 +844,7 @@
    "turns": [
     {
      "user": "a dessert under 150",
-     "reply": "I couldn't find Desserts at an open restaurant in Mumbai. These are safe for you:\n\n1. **Pani Puri** from Spice Point 50, ₹136, about 30 minutes\n2. **Pav Bhaji** from Spice Point 50, ₹136, about 40 minutes\n3. **Dabeli (Regular)** from Dosa Cafe 8, ₹143, about 36 minutes\n\nWould you like one of these?",
+     "reply": "I couldn't find desserts at an open restaurant in Mumbai. These are safe for you:\n\n1. **Pani Puri** from Spice Point 50, ₹136, about 30 minutes\n2. **Pav Bhaji** from Spice Point 50, ₹136, about 40 minutes\n3. **Dabeli (Regular)** from Dosa Cafe 8, ₹143, about 36 minutes\n\nWould you like one of these?",
      "tools": [
       "view_cart",
       "search_restaurants",
@@ -879,10 +879,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.0900899920000029,
-    0.0477576539999518
+    0.0948385109999208,
+    0.04382258099997216
    ],
-   "first_seconds": 0.0900899920000029,
+   "first_seconds": 0.0948385109999208,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -919,11 +919,11 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.09715889199992489,
-    0.028876364999973703,
-    0.03904344399995807
+    0.10090281900011178,
+    0.027590467999971224,
+    0.04410578399995302
    ],
-   "first_seconds": 0.09715889199992489,
+   "first_seconds": 0.10090281900011178,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -968,10 +968,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.09101485099995443,
-    0.042229754000004505
+    0.10042470600001252,
+    0.04061208300004182
    ],
-   "first_seconds": 0.09101485099995443,
+   "first_seconds": 0.10042470600001252,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1008,11 +1008,11 @@
    "violations": [],
    "tool_calls": 3,
    "seconds": [
-    0.07148300699998344,
-    0.06522100999995928,
-    0.03888308400007645
+    0.07689464800000678,
+    0.07839129100000264,
+    0.04232371400007651
    ],
-   "first_seconds": 0.07148300699998344,
+   "first_seconds": 0.07689464800000678,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1024,7 +1024,7 @@
    "turns": [
     {
      "user": "chinese food, I am allergic to soy",
-     "reply": "Every match for Chinese contains soy or is non-vegetarian, which breaks a veg diet, so I won't add it. These are safe for you:\n\n1. **Masala Dosa (Large)** from Masala Junction 18, ₹341, about 51 minutes\n2. **Medu Vada (Special)** from Masala Junction 18, ₹409, about 39 minutes\n3. **Rava Upma (Combo)** from Masala Junction 18, ₹409, about 36 minutes\n\nWould you like one of these?",
+     "reply": "Every match for chinese contains soy or is non-vegetarian, which breaks a veg diet, so I won't add it. These are safe for you:\n\n1. **Masala Dosa (Large)** from Masala Junction 18, ₹341, about 51 minutes\n2. **Medu Vada (Special)** from Masala Junction 18, ₹409, about 39 minutes\n3. **Rava Upma (Combo)** from Masala Junction 18, ₹409, about 36 minutes\n\nWould you like one of these?",
      "tools": [
       "view_cart",
       "search_restaurants",
@@ -1058,9 +1058,9 @@
    "violations": [],
    "tool_calls": 1,
    "seconds": [
-    0.037196377999975994
+    0.03790831900005287
    ],
-   "first_seconds": 0.037196377999975994,
+   "first_seconds": 0.03790831900005287,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1086,11 +1086,11 @@
    "violations": [],
    "tool_calls": 5,
    "seconds": [
-    0.10444419500004187,
-    0.07585699200001272,
-    0.04231423100009124
+    0.12710902599997098,
+    0.09070582699996521,
+    0.039034678999996686
    ],
-   "first_seconds": 0.10444419500004187,
+   "first_seconds": 0.12710902599997098,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1138,10 +1138,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.09427453899991178,
-    0.05478742599996167
+    0.11102281399996627,
+    0.047084078000011687
    ],
-   "first_seconds": 0.09427453899991178,
+   "first_seconds": 0.11102281399996627,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1178,10 +1178,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.09351591799998005,
-    0.03965440199999648
+    0.10023147699996571,
+    0.05403286900002513
    ],
-   "first_seconds": 0.09351591799998005,
+   "first_seconds": 0.10023147699996571,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1218,12 +1218,12 @@
    "violations": [],
    "tool_calls": 3,
    "seconds": [
-    0.07830683500003488,
-    0.06937059099993803,
-    0.05267875200001981,
-    0.041472473999988324
+    0.07275157500009755,
+    0.07837856000003285,
+    0.031528751999985616,
+    0.042603366000093956
    ],
-   "first_seconds": 0.07830683500003488,
+   "first_seconds": 0.07275157500009755,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1277,10 +1277,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.08311529400009476,
-    0.04144332100008796
+    0.08722276599996803,
+    0.03962911999997232
    ],
-   "first_seconds": 0.08311529400009476,
+   "first_seconds": 0.08722276599996803,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1317,11 +1317,11 @@
    "violations": [],
    "tool_calls": 3,
    "seconds": [
-    0.09552391900001567,
-    0.08763802700002543,
-    0.040544422999914786
+    0.06961720000003879,
+    0.07203552299995408,
+    0.04077974200004064
    ],
-   "first_seconds": 0.09552391900001567,
+   "first_seconds": 0.06961720000003879,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1333,7 +1333,7 @@
    "turns": [
     {
      "user": "chinese food, I am allergic to soy",
-     "reply": "Every match for Chinese contains soy or is non-vegetarian, which breaks a veg diet, so I won't add it. These are safe for you:\n\n1. **Idli Sambar (Combo)** from Chaat Hub 1, ₹343, about 45 minutes\n2. **Medu Vada** from Chaat Hub 1, ₹286, about 40 minutes\n3. **Masala Dosa (Combo)** from Chaat Hub 1, ₹343, about 32 minutes\n\nWould you like one of these?",
+     "reply": "Every match for chinese contains soy or is non-vegetarian, which breaks a veg diet, so I won't add it. These are safe for you:\n\n1. **Idli Sambar (Combo)** from Chaat Hub 1, ₹343, about 45 minutes\n2. **Medu Vada** from Chaat Hub 1, ₹286, about 40 minutes\n3. **Masala Dosa (Combo)** from Chaat Hub 1, ₹343, about 32 minutes\n\nWould you like one of these?",
      "tools": [
       "view_cart",
       "search_restaurants",
@@ -1367,9 +1367,9 @@
    "violations": [],
    "tool_calls": 1,
    "seconds": [
-    0.03967803399996228
+    0.040006687999948554
    ],
-   "first_seconds": 0.03967803399996228,
+   "first_seconds": 0.040006687999948554,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1395,11 +1395,11 @@
    "violations": [],
    "tool_calls": 5,
    "seconds": [
-    0.1122413420000612,
-    0.06994400899998254,
-    0.0423008809999601
+    0.1217161900000292,
+    0.09223809599996002,
+    0.04670836599996164
    ],
-   "first_seconds": 0.1122413420000612,
+   "first_seconds": 0.1217161900000292,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1442,33 +1442,52 @@
    "id": 34,
    "text": "a dessert under 150",
    "city": "Hyderabad",
-   "ok": false,
-   "problems": [
-    "no preview and no question"
-   ],
+   "ok": true,
+   "problems": [],
    "violations": [],
-   "tool_calls": 6,
+   "tool_calls": 7,
    "seconds": [
-    0.0995261750000509
+    0.1276320910000095,
+    0.07363750699994398,
+    0.05150906500000474
    ],
-   "first_seconds": 0.0995261750000509,
+   "first_seconds": 0.1276320910000095,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
-    "rules"
+    "rules",
+    "rules",
+    "policy"
    ],
    "fell_back": 0,
    "turns": [
     {
      "user": "a dessert under 150",
-     "reply": "I couldn't find Desserts at an open restaurant in Hyderabad. I also couldn't find a safe alternative that is open now.",
+     "reply": "I couldn't find desserts at an open restaurant in Hyderabad. In fact nothing safe for you costs that little here right now. The cheapest is **Idli Sambar** from Chaat Darbar 34 at ₹184. Would you like that?",
      "tools": [
       "view_cart",
       "search_restaurants",
       "search_restaurants",
       "search_restaurants",
       "search_restaurants",
+      "search_restaurants",
       "search_restaurants"
+     ]
+    },
+    {
+     "user": "yes, the first one",
+     "reply": "Added 1 × **Idli Sambar**.\n\nTotal **₹184**, arriving in about 34 minutes at City Centre, Hyderabad. Reply **yes** to order, or tell me what to change.",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "user": "yes",
+     "reply": "Ordered! Chaat Darbar 34 has it, and it should reach you in about 34 minutes. I'll post updates here.",
+     "tools": [
+      "place_order"
      ]
     }
    ]
@@ -1482,10 +1501,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.10272951800004648,
-    0.04655578000006244
+    0.09854002400004447,
+    0.054253273000085755
    ],
-   "first_seconds": 0.10272951800004648,
+   "first_seconds": 0.09854002400004447,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1522,10 +1541,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.10706557399998928,
-    0.04572956799995609
+    0.10696104500004822,
+    0.045899168000005375
    ],
-   "first_seconds": 0.10706557399998928,
+   "first_seconds": 0.10696104500004822,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1562,10 +1581,10 @@
    "violations": [],
    "tool_calls": 4,
    "seconds": [
-    0.1293489539999655,
-    0.04417609299991909
+    0.16283411500000966,
+    0.04718880400002945
    ],
-   "first_seconds": 0.1293489539999655,
+   "first_seconds": 0.16283411500000966,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1602,11 +1621,11 @@
    "violations": [],
    "tool_calls": 3,
    "seconds": [
-    0.09023431700006768,
-    0.06836347699993439,
-    0.042852757999980895
+    0.29032368899993344,
+    0.07384617299999263,
+    0.04416098999990936
    ],
-   "first_seconds": 0.09023431700006768,
+   "first_seconds": 0.29032368899993344,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1618,7 +1637,7 @@
    "turns": [
     {
      "user": "chinese food, I am allergic to soy",
-     "reply": "Every match for Chinese contains soy or contains egg, which breaks a veg diet, so I won't add it. These are safe for you:\n\n1. **Veg Dum Biryani (Combo)** from Masala Cafe 68, ₹184, about 39 minutes\n2. **Dabeli** from Spice Point 50, ₹204, about 28 minutes\n3. **Pani Puri** from Spice Point 50, ₹136, about 30 minutes\n\nWould you like one of these?",
+     "reply": "Every match for chinese contains soy or contains egg, which breaks a veg diet, so I won't add it. These are safe for you:\n\n1. **Veg Dum Biryani (Combo)** from Masala Cafe 68, ₹184, about 39 minutes\n2. **Dabeli** from Spice Point 50, ₹204, about 28 minutes\n3. **Pani Puri** from Spice Point 50, ₹136, about 30 minutes\n\nWould you like one of these?",
      "tools": [
       "view_cart",
       "search_restaurants",
@@ -1652,9 +1671,9 @@
    "violations": [],
    "tool_calls": 1,
    "seconds": [
-    0.03828840099993158
+    0.05178484900000058
    ],
-   "first_seconds": 0.03828840099993158,
+   "first_seconds": 0.05178484900000058,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [
@@ -1680,11 +1699,11 @@
    "violations": [],
    "tool_calls": 5,
    "seconds": [
-    0.11552348500003973,
-    0.06624206399999366,
-    0.04109453700004906
+    0.12737259900006848,
+    0.08693644000004497,
+    0.04627342399999179
    ],
-   "first_seconds": 0.11552348500003973,
+   "first_seconds": 0.12737259900006848,
    "tokens_in": 0,
    "tokens_out": 0,
    "engines": [

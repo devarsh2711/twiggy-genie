@@ -6,6 +6,7 @@ model does, and says so when it is lost.
 """
 
 import re
+from dataclasses import replace
 
 from .policy import Limits, is_yes
 from .turn import ToolFailed, Turn
@@ -136,7 +137,7 @@ async def _find_and_add(turn: Turn, text: str, limits: Limits) -> None:
     if found["restaurants"]:
         return await _add_best(turn, found, quantity, limits)
 
-    wanted = query or cuisine or "that"
+    wanted = query or cuisine.lower() or "that"
     unsafe = found["left_out_as_unsafe"]
     if unsafe["count"]:
         reasons = " or ".join(sorted(unsafe["reasons"], key=lambda r: -unsafe["reasons"][r])[:2])
@@ -167,15 +168,16 @@ async def _add(turn: Turn, dish: dict, restaurant: str, restaurant_id: str, quan
 async def _add_best(turn: Turn, found: dict, quantity: int, limits: Limits) -> None:
     # With a cart already open, a match from the same restaurant can simply join it.
     here = [r for r in found["restaurants"] if r["restaurant_id"] == turn.cart["restaurant_id"]]
-    r = (here or found["restaurants"])[0]
-    dish = r["dishes"][0]
+    options = [(r, d) for r in here or found["restaurants"] for d in r["dishes"]]
+    # Results come best-rated first; take the first one the budget covers, if there is one.
+    r, dish = next((x for x in options if x[1]["price"] * quantity <= turn.cart["budget"]), options[0])
     if not await _add(turn, dish, r["name"], r["restaurant_id"], quantity, limits):
         return
     await turn.say(
         f"I picked **{dish['name']}** from {r['name']}: ₹{dish['price']}, rated {dish['rating']}, "
         f"spice {dish['spice_level']}/5, about {dish['eta_minutes']} minutes."
     )
-    others = [d for x in found["restaurants"] for d in x["dishes"] if d["name"] != dish["name"]]
+    others = [d for _, d in options if d["name"].split(" (")[0] != dish["name"].split(" (")[0]]
     if others:
         await turn.say(f" {others[0]['name']} at ₹{others[0]['price']} would also fit.")
 
@@ -194,12 +196,27 @@ async def _offer_instead(turn: Turn, why: str, query: str, filters: dict, quanti
             break
     turn.state["offers"] = [{"dish_id": o["dish_id"], "name": o["name"], "quantity": quantity} for o in offers]
     if not offers:
-        return await turn.say(f"{why} I also couldn't find a safe alternative that is open now.")
+        return await _nearest_over_budget(turn, why, quantity)
     listing = "\n".join(
         f"{n}. **{o['name']}** from {o['restaurant_name']}, ₹{o['price']}, about {o['eta_minutes']} minutes"
         for n, o in enumerate(offers, 1)
     )
     await turn.say(f"{why} These are safe for you:\n\n{listing}\n\nWould you like one of these?")
+
+
+async def _nearest_over_budget(turn: Turn, why: str, quantity: int) -> None:
+    """Nothing safe fits the price at all. Say what the cheapest option costs and let the user decide."""
+    turn.limits = replace(turn.limits, max_total=None, max_eta=None)
+    found = await turn.call("search_restaurants", sort_by="price", limit=1)
+    if not found["restaurants"]:
+        return await turn.say(f"{why} I also couldn't find a safe alternative that is open now.")
+    r = found["restaurants"][0]
+    dish = r["dishes"][0]
+    turn.state["offers"] = [{"dish_id": dish["dish_id"], "name": dish["name"], "quantity": quantity}]
+    await turn.say(
+        f"{why} In fact nothing safe for you costs that little here right now. The cheapest is **{dish['name']}** from "
+        f"{r['name']} at ₹{dish['price']}. Would you like that?"
+    )
 
 
 async def _from_restaurant(turn: Turn, name: str, query: str, quantity: int, limits: Limits) -> None:

@@ -6,7 +6,6 @@ so no prompt, however clever, can make it place an order (see agent.py for who d
 
 import json
 import re
-from typing import Any
 
 from openai import AsyncOpenAI
 
@@ -86,7 +85,7 @@ def compact(tool: str, data: dict) -> str:
             lines.append(f"Left out {data['left_out_as_unsafe']['count']} dishes unsafe for this user: {reasons}")
         if data["closed_now"]:
             lines.append(f"Closed now: {', '.join(data['closed_now'])}")
-        return "\n".join(lines) or f"No match in {data['city']}."
+        return "\n".join(lines) or f"No safe match in {data['city']} within the user's limits."
     if tool == "get_menu":
         r = data["restaurant"]
         state = "open" if r["is_open"] else "CLOSED"
@@ -96,24 +95,6 @@ def compact(tool: str, data: dict) -> str:
     if tool == "preview_order":
         return f"Preview shown to the user. Total ₹{data['total']}. {' '.join(data['warnings'])}"
     return json.dumps(data, ensure_ascii=False)
-
-
-def enforce_limits(tool: str, args: dict[str, Any], limits: Limits) -> dict[str, Any]:
-    """Add what the user said to the tool call, whether or not the model remembered to."""
-    if tool not in ("search_restaurants", "add_to_cart"):
-        return args
-    args = dict(args)
-    if limits.avoid:
-        args["avoid_allergens"] = sorted({*(args.get("avoid_allergens") or []), *limits.avoid})
-    if limits.diet:
-        args["diet"] = limits.diet
-    if limits.max_total and tool == "add_to_cart":
-        args["max_total"] = limits.max_total
-    if limits.max_total and tool == "search_restaurants":
-        args["max_price"] = min(args.get("max_price") or limits.max_total, limits.max_total)
-    if limits.max_eta and tool == "search_restaurants":
-        args["max_eta_minutes"] = min(args.get("max_eta_minutes") or limits.max_eta, limits.max_eta)
-    return args
 
 
 async def _tools(turn: Turn, message: str) -> list[dict]:
@@ -151,18 +132,18 @@ async def plan(turn: Turn, message: str, limits: Limits, profile: dict, history:
             return
         messages.append({"role": "assistant", "content": text or None, "tool_calls": calls})
         for call in calls:
-            result = await _run(turn, call["function"], allowed, limits)
+            result = await _run(turn, call["function"], allowed)
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
     await turn.say("That took more steps than it should. Could you say it another way?")
 
 
-async def _run(turn: Turn, function: dict, allowed: set[str], limits: Limits) -> str:
+async def _run(turn: Turn, function: dict, allowed: set[str]) -> str:
     name = function["name"]
     if name not in allowed:
         return f"There is no tool called {name}."
     try:
         args = json.loads(function["arguments"] or "{}")
-        return compact(name, await turn.call(name, **enforce_limits(name, args, limits)))
+        return compact(name, await turn.call(name, **args))
     except (json.JSONDecodeError, TypeError):
         return "The arguments were not valid JSON."
     except ToolFailed as e:

@@ -177,7 +177,9 @@ def report(results: list[dict], price_in: float, price_out: float) -> str:
     failures = [r for r in results if not r["ok"]]
     if failures:
         lines += ["", "Failures:", ""]
-        lines += [f"- #{r['id']} \"{r['text']}\" ({r['city']}): {'; '.join(r['problems'] + r['violations'])}" for r in failures]
+        lines += [
+            f'- #{r["id"]} "{r["text"]}" ({r["city"]}): {"; ".join(r["problems"] + r["violations"])}' for r in failures
+        ]
     return "\n".join(lines)
 
 

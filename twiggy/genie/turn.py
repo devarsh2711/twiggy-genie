@@ -11,6 +11,26 @@ from mcp import Client
 from mcp.client.streamable_http import streamable_http_client
 
 from .. import config
+from .policy import Limits
+
+
+def _enforce(tool: str, args: dict[str, Any], limits: Limits) -> dict[str, Any]:
+    """Add what the user said to the tool call, whether or not the planner remembered to."""
+    if tool not in ("search_restaurants", "add_to_cart"):
+        return args
+    args = dict(args)
+    if limits.avoid:
+        args["avoid_allergens"] = sorted({*(args.get("avoid_allergens") or []), *limits.avoid})
+    if limits.diet:
+        args["diet"] = limits.diet
+    if limits.max_total and tool == "add_to_cart":
+        args["max_total"] = limits.max_total
+    if limits.max_total and tool == "search_restaurants":
+        args["max_price"] = min(args.get("max_price") or limits.max_total, limits.max_total)
+    if limits.max_eta and tool == "search_restaurants":
+        args["max_eta_minutes"] = min(args.get("max_eta_minutes") or limits.max_eta, limits.max_eta)
+    return args
+
 
 Emit = Callable[[str, dict], Awaitable[None]]
 
@@ -26,6 +46,7 @@ class ToolFailed(Exception):
 class Turn:
     def __init__(self, client: Client, emit: Emit, state: dict):
         self.client, self._emit, self.state = client, emit, state
+        self.limits = Limits()  # what the user stated; added to every search and add_to_cart below
         self.reply = ""
         self.cart: dict | None = None
         self.cart_changed = False
@@ -38,6 +59,7 @@ class Turn:
         await self._emit("text", {"text": text})
 
     async def call(self, tool: str, **args: Any) -> dict:
+        args = _enforce(tool, args, self.limits)
         args = {k: v for k, v in args.items() if v not in (None, "", [])}
         self.stats["tool_calls"] += 1
         call_id = self.stats["tool_calls"]

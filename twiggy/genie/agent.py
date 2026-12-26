@@ -57,7 +57,7 @@ async def _run(turn: Turn, message: str, profile: dict, history: list[dict]) -> 
             state["pending"] = None
             return await turn.say("Okay, I haven't ordered anything. Your cart is still here if you want to change it.")
 
-    limits = _limits_for_chat(state, message)
+    limits = turn.limits = _limits_for_chat(state, message)
     await turn.call("view_cart")
     has_context = bool(turn.cart["items"] or state.get("offers"))
     just_asked = state.pop("asked", False)
@@ -103,20 +103,7 @@ async def _plan(turn: Turn, message: str, limits: policy.Limits, profile: dict, 
             if turn.cart_changed or turn.reply:
                 return None  # it got partway; the preview below shows the user where things stand
     turn.stats["engine"] = "rules"
-    await _plan_with_rules(turn, message, limits)
-
-
-async def _plan_with_rules(turn: Turn, message: str, limits: policy.Limits) -> None:
-    client_call = turn.call
-
-    async def call_with_limits(tool: str, **args):
-        return await client_call(tool, **llm.enforce_limits(tool, args, limits))
-
-    turn.call = call_with_limits
-    try:
-        await planner.plan(turn, message, limits)
-    finally:
-        turn.call = client_call
+    await planner.plan(turn, message, limits)
 
 
 async def _place(turn: Turn) -> None:
