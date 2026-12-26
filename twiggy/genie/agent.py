@@ -102,8 +102,8 @@ async def _plan(turn: Turn, message: str, limits: policy.Limits, profile: dict, 
         except ToolFailed:
             raise
         except Exception as e:  # rate limit, timeout, bad response: the user should still get an answer
-            log.warning("LLM failed (%s); using the rule planner", type(e).__name__)
-            turn.stats["llm_error"] = type(e).__name__
+            log.warning("No answer from a model (%s: %.200s)", type(e).__name__, e)
+            turn.stats.setdefault("llm_error", type(e).__name__)
             if turn.cart_changed or turn.reply:
                 return None  # it got partway; the preview below shows the user where things stand
     turn.stats["engine"] = "rules"

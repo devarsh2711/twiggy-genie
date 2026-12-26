@@ -2,11 +2,13 @@
 
 import json
 import threading
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
 from twiggy import config
+from twiggy.genie import llm
 
 
 def test_the_example_from_the_brief(client):
@@ -89,6 +91,9 @@ class FakeLLM(BaseHTTPRequestHandler):
     def do_POST(self):
         FakeLLM.requests.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
         answer = FakeLLM.script.pop(0) if FakeLLM.script else "Done."
+        if answer == "hang":
+            time.sleep(1.5)
+            return
         if answer == 429:
             self.send_response(429)
             self.end_headers()
@@ -123,11 +128,12 @@ class FakeLLM(BaseHTTPRequestHandler):
 
 @pytest.fixture
 def model(monkeypatch):
-    fake = HTTPServer(("127.0.0.1", 0), FakeLLM)
+    fake = ThreadingHTTPServer(("127.0.0.1", 0), FakeLLM)
     threading.Thread(target=fake.serve_forever, daemon=True).start()
     monkeypatch.setattr(config, "LLM_BASE_URL", f"http://127.0.0.1:{fake.server_port}/v1")
     monkeypatch.setattr(config, "LLM_API_KEY", "test")
     monkeypatch.setattr(config, "LLM_MODEL", "fake-model")
+    monkeypatch.setattr(llm, "_resting", {})
     FakeLLM.requests = []
 
     def script(*answers):
@@ -174,4 +180,15 @@ def test_rules_take_over_when_the_model_fails(client, model):
     c = client(city="Bengaluru")
     c.say("masala dosa")
     assert "Dosa" in c.cart()["items"][0]["name"]
-    assert c.stats["engine"] == "rules" and c.stats["llm_error"] == "RateLimitError"
+    assert c.stats["engine"] == "rules" and c.stats["llm_error"] == "fake-model: RateLimitError"
+
+
+def test_a_hanging_model_is_skipped_and_rested(client, model, monkeypatch):
+    monkeypatch.setattr(config, "LLM_MODEL", "slow, quick")
+    monkeypatch.setattr(config, "LLM_TIMEOUT_SECONDS", 0.4)
+    requests = model("hang", ("add_to_cart", {"dish_id": "D0001"}), "Added.", "Hello.")
+    c = client(city="Bengaluru")
+    c.say("a dosa please")
+    assert c.cart()["items"] and c.stats["engine"] == "quick"
+    c.say("tell me about dosas")  # goes straight to the quick one
+    assert [r["model"] for r in requests] == ["slow", "quick", "quick", "quick"]

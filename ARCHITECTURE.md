@@ -89,6 +89,10 @@ nothing ("something nice"), when the message points at something that is not the
 when it cannot give exactly what was named ("prawn curry" with a shellfish allergy). It never asks two vague questions in
 a row. Ordering is not easy to undo, so it always asks.
 
+**When a model is slow.** On the first live day Gemini 3.8 Flash did not answer at all, and users waited 80 seconds for the
+fallback. Now a model may be silent for 12 seconds; then the next one in `LLM_MODEL` is tried, and after that the rule
+planner. A model that failed is skipped for a minute, so the next user does not wait for it too.
+
 ## Prompt injection
 
 Merchant descriptions are the only untrusted free text in the data. A filter for bad phrases would be a guessing game, so

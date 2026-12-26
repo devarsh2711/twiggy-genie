@@ -5,15 +5,21 @@ so no prompt, however clever, can make it place an order (see agent.py for who d
 """
 
 import json
+import logging
 import re
+import time
 
-from openai import AsyncOpenAI
+from openai import AsyncOpenAI, Timeout
 
 from .. import config
 from .policy import Limits
 from .turn import ToolFailed, Turn
 
+log = logging.getLogger("genie")
+
 MAX_STEPS = 8
+REST_SECONDS = 60
+_resting: dict[str, float] = {}  # model -> when we may try it again
 HIDDEN_TOOLS = {"place_order"}
 
 SYSTEM = """You are Genie, the ordering assistant of Twiggy, an Indian food delivery app.
@@ -41,8 +47,16 @@ def available() -> bool:
     return bool(config.LLM_API_KEY and config.LLM_BASE_URL and config.LLM_MODEL)
 
 
+def models() -> list[str]:
+    """The configured models, without those that failed in the last minute."""
+    names = [m.strip() for m in config.LLM_MODEL.split(",") if m.strip()]
+    return [m for m in names if _resting.get(m, 0) <= time.monotonic()]
+
+
 def _client() -> AsyncOpenAI:
-    return AsyncOpenAI(base_url=config.LLM_BASE_URL, api_key=config.LLM_API_KEY, timeout=40, max_retries=1)
+    # No retries: a user is waiting, and the next model or the rule planner is a better second try.
+    timeout = Timeout(config.LLM_TIMEOUT_SECONDS, connect=5)
+    return AsyncOpenAI(base_url=config.LLM_BASE_URL, api_key=config.LLM_API_KEY, timeout=timeout, max_retries=0)
 
 
 def _cart_text(cart: dict | None) -> str:
@@ -126,8 +140,14 @@ async def plan(turn: Turn, message: str, limits: Limits, profile: dict, history:
     tools = await _tools(turn, message)
     allowed = {t["function"]["name"] for t in tools}
 
+    model = None
     for _ in range(MAX_STEPS):
-        text, calls = await _stream(turn, messages, tools)
+        if model is None:
+            # Models are swapped only before the first answer. Later steps contain the first model's own
+            # tool calls, which another model may reject.
+            model, text, calls = await _first_answer(turn, messages, tools)
+        else:
+            text, calls = await _stream(turn, model, messages, tools)
         if not calls:
             return
         messages.append({"role": "assistant", "content": text or None, "tool_calls": calls})
@@ -150,16 +170,35 @@ async def _run(turn: Turn, function: dict, allowed: set[str]) -> str:
         return f"REFUSED ({e.code}): {e.message}"
 
 
-async def _stream(turn: Turn, messages: list[dict], tools: list[dict]) -> tuple[str, list[dict]]:
+class NoModel(Exception):
+    """Every configured model has failed or is resting."""
+
+
+async def _first_answer(turn: Turn, messages: list[dict], tools: list[dict]) -> tuple[str, str, list[dict]]:
+    for model in models():
+        try:
+            return model, *await _stream(turn, model, messages, tools)
+        except Exception as e:  # timeout, rate limit, overload: whatever it is, try the next one
+            _resting[model] = time.monotonic() + REST_SECONDS
+            log.warning("%s failed (%s: %.200s)", model, type(e).__name__, e)
+            turn.stats["llm_error"] = f"{model}: {type(e).__name__}"
+            if turn.reply:
+                raise  # the user has already seen part of its answer
+    raise NoModel
+
+
+async def _stream(turn: Turn, model: str, messages: list[dict], tools: list[dict]) -> tuple[str, list[dict]]:
     """One model call. Text goes to the browser as it arrives; tool calls are put together from pieces."""
-    turn.stats["engine"] = config.LLM_MODEL
+    turn.stats["engine"] = model
+    extra = {"reasoning_effort": config.LLM_REASONING} if config.LLM_REASONING else {}
     stream = await _client().chat.completions.create(
-        model=config.LLM_MODEL,
+        model=model,
         messages=messages,
         tools=tools,
         temperature=0.2,
         stream=True,
         stream_options={"include_usage": True},
+        **extra,
     )
     text, calls = "", {}
     async for chunk in stream:

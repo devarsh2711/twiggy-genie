@@ -151,7 +151,7 @@ def run_intent(http: httpx.Client, intent: dict) -> dict:
         "tokens_in": sum(t["stats"].get("tokens_in", 0) for t in chat.turns),
         "tokens_out": sum(t["stats"].get("tokens_out", 0) for t in chat.turns),
         "engines": [t["stats"].get("engine", "?") for t in chat.turns],
-        "fell_back": sum("llm_error" in t["stats"] for t in chat.turns),
+        "fell_back": sum("llm_error" in t["stats"] and t["stats"]["engine"] == "rules" for t in chat.turns),
         "turns": [{k: t[k] for k in ("user", "reply", "tools")} for t in chat.turns],
     }
 
