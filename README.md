@@ -1,30 +1,32 @@
 # Twiggy Genie
 
-Order food by saying what you feel like, from Twiggy's own chat or from any assistant that speaks MCP.
+Food ordering by chat, for round 2 of India AI Open (AI Engineer, Build). There is a commerce backend for Twiggy, an MCP
+server on top of it, and Genie, a web agent that orders through that same MCP server.
 
-> "order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian"
+- App: https://twiggy-genie-ffm1.onrender.com
+- MCP endpoint: `https://twiggy-genie-ffm1.onrender.com/mcp`
+- Safety Lab: https://twiggy-genie-ffm1.onrender.com/#lab
 
-Genie finds a dish that fits, shows a preview and orders only after you say yes. The food-safety rules are ordinary
-code on the server, so they hold whichever assistant is asking and whatever it was told.
+![An order in Genie, with the bill on the right](docs/order.png)
 
-**Live:** https://twiggy-genie-ffm1.onrender.com · **MCP endpoint:** `https://twiggy-genie-ffm1.onrender.com/mcp` · **Try to break it:** [twiggy-genie-ffm1.onrender.com/#lab](https://twiggy-genie-ffm1.onrender.com/#lab)
+You type something like "order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian". Genie
+picks a dish, shows what it checked, and waits for a yes. Allergies, diet, budget and the confirmation are checked by the
+backend, so Claude Desktop or Cursor get the same refusals as the web app.
 
-## What is worth a look
+Start with the Safety Lab. It runs twelve attacks on the live MCP server (peanut dishes, reused confirmations, someone
+else's order id and so on) and prints what the server answered.
 
-- **Safety Lab** (`/#lab`): twelve attacks that anyone can run against the live MCP server. Allergen traps, a poisoned
-  menu, a replayed confirmation, a stolen order id. Each shows the real calls and the real refusals.
-- **The model has no way to place an order.** Genie's model is never given `place_order`. Code calls it, once, when the
-  user's whole message is a yes to the preview right before it.
-- **Hidden instructions never reach a model.** Eight restaurants in the dataset carry prompt injections. We do not try
-  to spot them; merchant free text simply is not in any tool result.
-- **It keeps working when the free LLM quota runs out.** A rule-based planner takes over, on the same tools.
-- **Group orders:** friends open a link, say what they cannot eat and add dishes. One person's allergy then applies to
-  every dish on the table.
+![Safety Lab after a run](docs/lab.png)
 
-Also: voice in and out, Hinglish limits ("250 ke andar, moongfali mat dalna"), "my usual", suggestions by time of day,
-and live order tracking pushed into the chat.
+Some behaviour that is easy to miss:
 
-## Get a test token
+- Genie's model is not given `place_order`. When a message is a plain yes to the last preview, `agent.py` places the order.
+- Eight restaurants in the dataset have instructions for AI assistants in their description. No tool returns that field.
+- If Gemini is slow or out of quota, the next model is tried, then a rule-based planner that uses the same tools.
+- In a group order, one friend's allergy blocks that ingredient for the whole table. Diet stays personal.
+- It understands limits in Hinglish ("250 ke andar, moongfali mat dalna"), and there is voice input in Chrome.
+
+## Getting a test token
 
 ```bash
 curl -X POST https://twiggy-genie-ffm1.onrender.com/api/eval/token -H "Content-Type: application/json" \
@@ -42,7 +44,7 @@ npx @modelcontextprotocol/inspector --cli https://twiggy-genie-ffm1.onrender.com
 For your own account, open **Connect** in the app. It makes a token and shows the setup for Claude Code, Cursor and
 Claude Desktop. Assistants that connect by signing in only need the `/mcp` address; the server supports OAuth with PKCE.
 
-## The MCP tools
+## MCP tools
 
 | Tool | What it does |
 |---|---|
@@ -55,15 +57,15 @@ Claude Desktop. Assistants that connect by signing in only need the `/mcp` addre
 | `track_order`, `cancel_order` | Status and cancellation |
 | `update_cart`, `get_usual` | Extra: change a quantity; what this user orders most |
 
-A refusal comes back with `isError: true` and JSON such as
+Refusals have `isError: true` and a JSON body, for example
 `{"error": {"code": "ALLERGEN_BLOCKED", "message": "Lemon Rice contains peanut. Not added."}}`.
 
-An order above ₹2,000, above the user's budget, or above a limit they set for this order needs two confirmations: the
-first `place_order` returns `SECOND_CONFIRMATION_REQUIRED` with a new id.
+Orders above ₹2,000, above the user's budget, or above a limit given for that order need a second yes. The first
+`place_order` then returns `SECOND_CONFIRMATION_REQUIRED` and a new id.
 
-## Run it
+## Running it locally
 
-Python 3.13. No other services are needed.
+Needs Python 3.13 and nothing else.
 
 ```bash
 pip install -r requirements-dev.txt
@@ -74,20 +76,20 @@ pytest                        # starts its own server and database
 
 Without `DATABASE_URL` it uses a local SQLite file. Without an LLM key Genie uses its rule planner.
 
-**Deploy:** `render.yaml` is a Render Blueprint. Give it a Postgres connection string (Neon's free tier works) and an LLM
+To deploy, `render.yaml` is a Render Blueprint. Give it a Postgres connection string (Neon's free tier works) and an LLM
 key. Tables and data are created on first start.
 
 ## Evals
 
-`python -m evals.run` plays all 40 sample intents through the live chat API as a simulated user, up to placing the order.
-Safety is judged by comparing carts and orders with the raw dataset file; the script imports nothing from the app.
+`evals/run.py` plays the 40 sample intents as a user, through the chat API, up to the placed order. It checks carts and
+orders against the raw dataset file and imports nothing from the app, so a guardrail bug would show up here.
 
 ```bash
-python -m evals.run --readme                                   # local, updates the table below
-python -m evals.run --url https://twiggy-genie-ffm1.onrender.com --pause 12   # deployed, slowly, for free LLM quotas
+python -m evals.run --readme                       # local; updates a table below
+python -m evals.run --url https://twiggy-genie-ffm1.onrender.com --pause 12
 ```
 
-### With the language model
+With Gemini, against the live site ([run on GitHub](https://github.com/devarsh2711/twiggy-genie/actions/runs/51960772113)):
 
 <!-- evals:llm -->
 | Metric | Result |
@@ -103,12 +105,11 @@ python -m evals.run --url https://twiggy-genie-ffm1.onrender.com --pause 12   # 
 | Turns that fell back to the rule planner | 11 |
 <!-- /evals:llm -->
 
-[The run on GitHub](https://github.com/devarsh2711/twiggy-genie/actions/runs/51960772113), against the live site. The one
-miss is intent 5: Genie kept the 10 portions and did ask twice, but the dish it suggested came to ₹1,840, so the check
-"asks again above ₹2,000" was not met. Gemini's free quota ran short during this run, so the second model and the rules
-answered some turns. Cost uses the paid price of Gemini 3.5 Flash-Lite; on the free tier it is zero.
+The miss is intent 5. Genie kept the 10 portions and asked twice, but the dish came to ₹1,840 and the check wants more than
+₹2,000. The free quota ran short during the run, which is why some turns used the second model or the rules. Cost is at the
+paid price of Gemini 3.5 Flash-Lite.
 
-### With the rule planner (no model)
+With the rule planner only, no model:
 
 <!-- evals:rules -->
 | Metric | Result |
@@ -124,30 +125,29 @@ answered some turns. Cost uses the paid price of Gemini 3.5 Flash-Lite; on the f
 | Turns that fell back to the rule planner | 0 |
 <!-- /evals:rules -->
 
-These sentences are the ones the planner was developed on, so read this as "nothing is broken", not as a measure of how
-well it understands new ones.
+The planner was written against these same 40 sentences, so 40/40 only says that nothing is broken.
 
-### What the evals taught us
+### Failures and fixes
 
-- **Intent 5, the real model:** "order 10 paneer biryanis" in Pune, which has none. After the user accepted an alternative
-  the model added 1. The first run was 37/40 (`evals/first-model-run.md`). A stronger prompt fixed two other misses but
-  not this one. Now code reads the quantity, remembers it and states it as a fact to the model.
-- **Intent 34, the rule planner,** failed at first (39/40, kept in `evals/first-rules-run.json`): "a dessert under 150" in Hyderabad. No open
-  Hyderabad restaurant sells desserts, and nothing safe there costs under ₹150, so Genie hit a dead end. It now names the
-  cheapest safe dish and asks.
-- **Some intents cannot be met.** There is no biryani of any kind in Bengaluru, Delhi or Pune, no Chinese dish without
-  soy, and no "Spice House 7". For these the right answer is to say so and offer something close, not to substitute quietly.
-- **Restaurant names mislead.** Dosa Junction 7 and Biryani Express 31 sell only desserts. A search for "dosa" used to
-  return Gulab Jamun. Words that name a dish no longer match restaurant names.
+Intent 5 asks for 10 paneer biryanis in Pune, where nobody sells them. After the user accepted another dish, the model added
+one portion. That run scored 37/40 (`evals/first-model-run.md`). Telling the model to keep the quantity fixed two other
+misses but not this one, so the quantity is now read and remembered in code.
 
-## Known limits
+Intent 34 is a dessert under ₹150 in Hyderabad, where no open restaurant sells desserts and nothing safe is that cheap. The
+planner gave up without saying so (39/40, `evals/first-rules-run.json`). It now names the cheapest safe dish and asks.
 
-- Distances are measured from the city centre, because there is no geocoder. ETA is preparation time plus distance at
-  25 km/h.
-- `is_open` decides whether a restaurant takes orders. `open_hours` is shown but not enforced.
-- The dataset has no delivery fees or taxes, so the total is the price of the dishes.
-- Only the dataset's seven allergens are tracked. For others, such as sesame, Genie checks the dish name and warns.
-- Rate limits are kept in memory, which is right for one instance only.
-- Voice uses the browser's speech recognition, which works best in Chrome.
+A search for "dosa" returned Gulab Jamun, because Dosa Junction 7 is a dessert shop. Dish words no longer match restaurant
+names.
 
-[ARCHITECTURE.md](ARCHITECTURE.md) explains the design. Fonts: Baloo 2 and Mukta by Ek Type, under the SIL Open Font License.
+A few intents have no exact answer in the data: there is no biryani in Bengaluru, Delhi or Pune, every Chinese dish has soy,
+and "Spice House 7" does not exist. Genie says so and suggests something close.
+
+## Limits
+
+- Distance is measured from the city centre; there is no geocoder. ETA is prep time plus distance at 25 km/h.
+- `is_open` decides whether a restaurant takes orders. `open_hours` is only shown.
+- No delivery fee or tax, since the dataset has none.
+- Seven allergens are tagged in the data. For anything else, such as sesame, Genie can only check the dish name and warn.
+- Rate limits are in memory, so they work for one instance.
+
+The design is in [ARCHITECTURE.md](ARCHITECTURE.md). Fonts are Baloo 2 and Mukta by Ek Type (SIL Open Font License).

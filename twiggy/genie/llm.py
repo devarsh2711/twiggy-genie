@@ -19,7 +19,7 @@ log = logging.getLogger("genie")
 
 MAX_STEPS = 8
 REST_SECONDS = 60
-_resting: dict[str, float] = {}  # model -> when we may try it again
+_resting: dict[str, float] = {}  # model -> when it may be tried again
 HIDDEN_TOOLS = {"place_order"}
 
 SYSTEM = """You are Genie, the ordering assistant of Twiggy, an Indian food delivery app.

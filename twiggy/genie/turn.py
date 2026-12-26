@@ -126,7 +126,7 @@ def summarise(tool: str, data: dict) -> str:
 
 @asynccontextmanager
 async def mcp_client(token: str):
-    """Genie connects to our server the way any other assistant does: over HTTP, with a bearer token."""
+    """Genie connects to the server the way any other assistant does: over HTTP, with a bearer token."""
     headers = {"Authorization": f"Bearer {token}"}
     async with (
         httpx2.AsyncClient(headers=headers, timeout=30) as http,

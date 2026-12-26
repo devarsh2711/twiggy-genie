@@ -60,7 +60,7 @@ def _known(word: str) -> set[str]:
 def normalise_allergens(names: Iterable[str]) -> list[str]:
     """Map everyday words to the dataset's tags: "nuts" becomes peanut and tree_nut.
 
-    A word we do not know is kept, not dropped: see `untracked`.
+    An unknown word is kept, not dropped: see `untracked`.
     """
     found: set[str] = set()
     for name in names:
@@ -73,7 +73,7 @@ def normalise_allergens(names: Iterable[str]) -> list[str]:
 
 
 def untracked(allergens: Iterable[str]) -> list[str]:
-    """Allergens the menu data has no tag for (sesame, mustard...). We can only warn about these."""
+    """Allergens the menu data has no tag for (sesame, mustard...). These only get a warning."""
     return [a for a in allergens if a not in ALLERGENS]
 
 

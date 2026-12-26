@@ -32,14 +32,14 @@ PORT = int(os.getenv("PORT", "8000"))
 DATABASE_URL = _database_url()
 # Render sets RENDER_EXTERNAL_URL by itself, so PUBLIC_URL is only needed on other hosts.
 PUBLIC_URL = (os.getenv("PUBLIC_URL") or os.getenv("RENDER_EXTERNAL_URL") or f"http://localhost:{PORT}").rstrip("/")
-# Genie is an ordinary MCP client of our own server; it connects over loopback.
+# Genie is an ordinary MCP client of this server; it connects over loopback.
 INTERNAL_MCP_URL = os.getenv("INTERNAL_MCP_URL", f"http://127.0.0.1:{PORT}/mcp")
 
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
 LLM_MODEL = os.getenv("LLM_MODEL", "")  # one model, or several separated by commas, best first
 LLM_REASONING = os.getenv("LLM_REASONING", "")  # "low" keeps thinking models quick; empty = not sent
-LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS") or 12)  # longest silence we accept
+LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS") or 12)  # longest silence accepted
 
 HIGH_VALUE_LIMIT = 2000  # rupees; above this the user is asked a second time
 CONFIRMATION_TTL_SECONDS = int(os.getenv("CONFIRMATION_TTL_SECONDS", "600"))

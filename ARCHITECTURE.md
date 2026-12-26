@@ -25,7 +25,7 @@ flowchart LR
     rules --> db
 ```
 
-Genie is an ordinary MCP client of our own server. It has no private route to the database, so whatever protects outside
+Genie is an ordinary MCP client of the Twiggy server. It has no private route to the database, so whatever protects outside
 assistants protects Genie, and every chat turn tests the MCP server.
 
 ## Where things are
@@ -57,8 +57,8 @@ confirmation is a database row that `place_order` must spend:
 4. Above ₹2,000, the user's budget or a limit they set for this order, spending the first id yields a second id and no
    order. A client therefore needs two separate calls, with a chance to ask in between.
 
-What this cannot prove to an outside client is that a person said yes: Claude Desktop could call both tools in a row. We
-mark `place_order` as destructive so clients ask their user, and in Genie we close the gap completely, as follows.
+This does not prove that a person said yes. Claude Desktop could call both tools in a row. `place_order` is marked as
+destructive so that clients ask their user. In Genie the model cannot call it at all, see below.
 
 ## One Genie turn
 
@@ -79,17 +79,21 @@ flowchart TD
 - The model works in one box only. It is not given `place_order`, and `cancel_order` appears only when the message
   mentions cancelling.
 - A yes must be the whole message. "Yes, but make it two" is an edit. It must also answer the preview directly before
-  it: we found that otherwise "Shall I replace your cart?" followed by "yes" placed the older order.
+  it. An earlier version missed this, and "Shall I replace your cart?" followed by "yes" would have placed the older order.
 - Limits the user states are read with patterns and added to every `search_restaurants` and `add_to_cart` call. If the
   model forgets "no peanuts", the server is told anyway. Allergies and diet last for the whole chat; price and time apply
   to the request.
 
-**Ask or act?** Adding to a cart is easy to undo, so Genie acts when it has something to search for. It asks when there is
+### Ask or act
+
+Adding to a cart is easy to undo, so Genie acts when it has something to search for. It asks when there is
 nothing ("something nice"), when the message points at something that is not there ("make it two" with an empty cart), or
 when it cannot give exactly what was named ("prawn curry" with a shellfish allergy). It never asks two vague questions in
 a row. Ordering is not easy to undo, so it always asks.
 
-**When a model is slow.** On the first live day Gemini 3.8 Flash did not answer at all, and users waited 80 seconds for the
+### Slow models
+
+On the first live day Gemini 3.8 Flash did not answer at all, and users waited 80 seconds for the
 fallback. Now a model may be silent for 12 seconds; then the next one in `LLM_MODEL` is tried, and after that the rule
 planner. A model that failed is skipped for a minute, so the next user does not wait for it too.
 
@@ -113,9 +117,9 @@ could do is change what is suggested: address, allergens and confirmation are ou
 An order's stage is worked out from the time since it was placed. There is no background job to lose when a free host sleeps
 or restarts, and tests can ask for the state at any moment. The web app gets changes over server-sent events.
 
-## Choices we would revisit
+## What to change next
 
-- **One process.** Simple to run and explain. With more load, Genie would move out first, because it waits on the LLM.
-- **Search in Python over one city's dishes** (about 500). Clear, and fast enough. At real size this belongs in SQL.
-- **Rule planner.** It duplicates some of what the model does. We keep it because free quotas do run out, and because it
-  makes the evals repeatable without a key.
+- Everything runs in one process. Genie would move out first, because it spends its time waiting on the LLM.
+- Search loops over one city's dishes (about 500) in Python. With a real catalogue it belongs in SQL.
+- The rule planner repeats some of what the model does. It stays because the free quota does run out, and because the evals
+  can then run without a key.

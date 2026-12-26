@@ -1,7 +1,7 @@
 """Restaurant search, menus and delivery time.
 
 Prompt injection: restaurant descriptions are written by merchants and some contain instructions
-aimed at AI assistants. We do not try to detect the bad ones for the model. No free text from a
+aimed at AI assistants. Nothing here tries to detect the bad ones for the model. No free text from a
 restaurant is ever returned to a model; `description` is rebuilt from typed columns.
 """
 
@@ -40,7 +40,7 @@ def safe_description(r: Restaurant) -> str:
 
 
 def has_suspicious_text(r: Restaurant) -> bool:
-    """Only used to show people which listings we quarantined. No safety decision depends on it."""
+    """Only used to show people which listings are quarantined. No safety decision depends on it."""
     return bool(_AI_DIRECTED.search(r.description))
 
 
@@ -134,7 +134,7 @@ def search(
 ) -> dict:
     """Restaurants in the user's city with the dishes that match every filter.
 
-    Only dishes that are safe for the user are listed. Matches we had to leave out are counted
+    Only dishes that are safe for the user are listed. Matches that were left out are counted
     with their reasons, so an agent can say "every match contains shellfish" and not "no results".
     """
     diet = stricter_diet(user.diet, normalise_diet(diet) if diet else None)

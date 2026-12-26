@@ -40,7 +40,7 @@ mcp = MCPServer(
     auth=AuthSettings(
         issuer_url=config.PUBLIC_URL,
         resource_server_url=f"{config.PUBLIC_URL}/mcp",
-        validate_token_resource=False,  # tokens are looked up in our own table, so they are always ours
+        validate_token_resource=False,  # tokens are looked up in the tokens table, so they were issued here
         client_registration_options=ClientRegistrationOptions(enabled=True),
     ),
 )

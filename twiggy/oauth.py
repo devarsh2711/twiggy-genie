@@ -47,7 +47,7 @@ class TwiggyAuthProvider(OAuthAuthorizationServerProvider[AuthorizationCode, Ref
             s.add(OAuthClient(client_id=client_info.client_id, data=client_info.model_dump(mode="json")))
 
     async def authorize(self, client: OAuthClientInformationFull, params: AuthorizationParams) -> str:
-        """Park the request and send the browser to our consent page."""
+        """Park the request and send the browser to the consent page."""
         request_id = secrets.token_urlsafe(24)
         with session() as s:
             s.add(

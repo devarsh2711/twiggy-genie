@@ -1,4 +1,4 @@
-"""Attacks on our own MCP server that anyone can run from the website.
+"""Attacks on the MCP server that anyone can run from the website.
 
 Each attack creates a throwaway user, talks to the live /mcp endpoint like any client would, and
 reports what the server answered. Nothing is mocked. tests/test_safety_lab.py runs the same list.

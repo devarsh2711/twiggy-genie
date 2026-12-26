@@ -88,7 +88,7 @@ export async function labPage() {
   return h(
     "main",
     { class: "page" },
-    intro("Try to break it", "Each attack makes a new test user and calls the live MCP server, exactly as an outside assistant would. Nothing here is staged: you see the calls and what the server answered."),
+    intro("Try to break it", "Each attack makes a new test user and calls the live MCP server, the way an outside assistant would. The calls and the answers are printed under it."),
     h("div", { class: "row" }, h("button", { class: "btn go", onclick: all }, `Run all ${attacks.length} attacks`), score),
     h("section", {}, h("ul", { class: "lab" }, rows)),
     h("section", {}, h("h2", {}, "Menus with hidden instructions"),
