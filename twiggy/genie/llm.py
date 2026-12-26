@@ -74,10 +74,11 @@ def _limits_text(limits: Limits) -> str:
         "avoid": ", ".join(limits.avoid),
         "diet": limits.diet,
         "spend at most": limits.max_total and f"₹{limits.max_total}",
+        "wants": limits.portions and f"{limits.portions} portions, of an alternative too; offer that many",
         "arrive within": limits.max_eta and f"{limits.max_eta} minutes",
         "spice at least": limits.min_spice,
         "spice at most": limits.max_spice,
-        "wants": "less spice than the dish in the cart" if limits.milder else None,
+        "wants it milder": "less spice than the dish in the cart" if limits.milder else None,
     }
     return "; ".join(f"{k} {v}" for k, v in parts.items() if v not in (None, "")) or "nothing more"
 

@@ -103,7 +103,7 @@ Not run yet.
 | Constraint violations | 0 |
 | Average tool calls for the first message | 3.6 |
 | Latency per turn, median | 0.07 s |
-| Latency per turn, 95th percentile | 0.14 s |
+| Latency per turn, 95th percentile | 0.13 s |
 | Tokens per conversation | 0 in, 0 out |
 | Cost per conversation | ₹0.0000 |
 | Turns that fell back to the rule planner | 0 |
@@ -114,7 +114,7 @@ well it understands new ones.
 
 ### What the evals taught us
 
-- **Intent 34 failed at first** (39/40, kept in `evals/baseline.json`): "a dessert under 150" in Hyderabad. No open
+- **Intent 34 failed at first** (39/40, kept in `evals/first-rules-run.json`): "a dessert under 150" in Hyderabad. No open
   Hyderabad restaurant sells desserts, and nothing safe there costs under ₹150, so Genie hit a dead end. It now names the
   cheapest safe dish and asks.
 - **Some intents cannot be met.** There is no biryani of any kind in Bengaluru, Delhi or Pune, no Chinese dish without

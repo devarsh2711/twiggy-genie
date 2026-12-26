@@ -197,6 +197,16 @@ def test_the_next_model_starts_over_if_nothing_has_changed_yet(client, model, mo
     assert c.stats["engine"] == "second" and c.cart()["items"][0]["quantity"] == 1
 
 
+def test_the_model_is_reminded_of_the_quantity_until_something_is_added(client, model):
+    requests = model("We have none. Try D0001?", ("add_to_cart", {"dish_id": "D0001", "quantity": 4}), "Added.", "Hi.")
+    c = client(city="Bengaluru")
+    c.say("4 paneer biryanis for the office")
+    c.say("the other one is fine")
+    c.say("and what else is good?")
+    reminded = ["4 portions" in r["messages"][0]["content"] for r in requests]
+    assert reminded == [True, True, True, False]
+
+
 def test_a_hanging_model_is_skipped_and_rested(client, model, monkeypatch):
     monkeypatch.setattr(config, "LLM_MODEL", "slow, quick")
     monkeypatch.setattr(config, "LLM_TIMEOUT_SECONDS", 0.4)

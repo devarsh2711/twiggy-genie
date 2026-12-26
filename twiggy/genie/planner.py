@@ -76,6 +76,14 @@ def quantity_in(text: str) -> int | None:
     return min(int(word) if word.isdigit() else NUMBERS[word], 50) or None
 
 
+def portions_in(text: str) -> int | None:
+    """How many portions of a dish the message asks for. The 41 in "Dosa House 41" is not a quantity."""
+    if not has_signal(text):
+        return None
+    name = restaurant_in(text)
+    return quantity_in(text.replace(name, "") if name else text)
+
+
 def _says(pattern: str, text: str) -> bool:
     return bool(re.search(rf"\b(?:{pattern})\b", text, re.I))
 
@@ -120,7 +128,7 @@ def _cart_lines(turn: Turn) -> list[dict]:
 
 async def _find_and_add(turn: Turn, text: str, limits: Limits) -> None:
     query, cuisine, name = dish_query(text), cuisine_in(text), restaurant_in(text)
-    quantity = quantity_in(re.sub(re.escape(name), "", text) if name else text) or 1
+    quantity = portions_in(text) or 1
     if name:
         return await _from_restaurant(turn, name, query, quantity, limits)
     # "Under 300" is about the whole order, so for two portions each may cost 150.

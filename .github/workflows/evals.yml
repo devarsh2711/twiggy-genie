@@ -3,6 +3,8 @@
 name: Evals
 on:
   workflow_dispatch:
+    inputs:
+      ids: { description: "Intent ids, comma-separated. Empty for all 40", default: "" }
 jobs:
   evals:
     runs-on: ubuntu-latest
@@ -12,7 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - run: pip install httpx
-      - run: python -m evals.run --url https://twiggy-genie-ffm1.onrender.com --pause 12 --price-in 28 --price-out 231
+      - run: python -m evals.run --url https://twiggy-genie-ffm1.onrender.com --pause 12 --price-in 28 --price-out 231 ${IDS:+--ids "$IDS"}
+        env: { IDS: "${{ inputs.ids }}" }
       - if: always()
         run: python -c "import json; print(json.load(open('evals/results.json'))['summary'])" >> "$GITHUB_STEP_SUMMARY"
       - if: always()

@@ -72,12 +72,17 @@ async def _run(turn: Turn, message: str, profile: dict, history: list[dict]) -> 
         state["asked"] = True
         return await turn.say(question)
 
+    # "10 paneer biryanis" - "we have none, but..." - "the first one": still ten of it.
+    limits.portions = state["portions"] = planner.portions_in(limits.rest) or state.get("portions")
+
     had_offers = state.get("offers")
     turn.cart_changed = False
     if just_asked:
         state["asked"] = True  # lets the planner know this answers our question
     await _plan(turn, message, limits, profile, history)
     state.pop("asked", None)
+    if turn.cart_changed:
+        state["portions"] = None
     if state.get("offers") is had_offers:
         state["offers"] = None  # offers are good for the next message only
 

@@ -55,6 +55,7 @@ class Limits:
     min_spice: int | None = None
     max_spice: int | None = None
     milder: bool = False  # "less spicy": less than what is in the cart, or mild if there is no cart
+    portions: int | None = None  # filled in by agent.py, which remembers it until a dish is added
     rest: str = ""  # the message without the parts already understood
     stated: bool = False  # this message stated a limit (as opposed to one remembered from earlier)
 
