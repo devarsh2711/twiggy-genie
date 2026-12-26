@@ -7,7 +7,7 @@ Order food by saying what you feel like, from Twiggy's own chat or from any assi
 Genie finds a dish that fits, shows a preview and orders only after you say yes. The food-safety rules are ordinary
 code on the server, so they hold whichever assistant is asking and whatever it was told.
 
-**Live:** _add your link here_ · **MCP endpoint:** `<live link>/mcp` · **Try to break it:** `<live link>/#lab`
+**Live:** https://twiggy-genie-ffm1.onrender.com · **MCP endpoint:** `https://twiggy-genie-ffm1.onrender.com/mcp` · **Try to break it:** [twiggy-genie-ffm1.onrender.com/#lab](https://twiggy-genie-ffm1.onrender.com/#lab)
 
 ## What is worth a look
 
@@ -27,7 +27,7 @@ and live order tracking pushed into the chat.
 ## Get a test token
 
 ```bash
-curl -X POST <live link>/api/eval/token -H "Content-Type: application/json" \
+curl -X POST https://twiggy-genie-ffm1.onrender.com/api/eval/token -H "Content-Type: application/json" \
   -d '{"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500}'
 # {"token": "twg_..."}
 ```
@@ -35,7 +35,7 @@ curl -X POST <live link>/api/eval/token -H "Content-Type: application/json" \
 Every call makes a new user with that profile. Use the token as the bearer token for `/mcp`:
 
 ```bash
-npx @modelcontextprotocol/inspector --cli <live link>/mcp --transport http \
+npx @modelcontextprotocol/inspector --cli https://twiggy-genie-ffm1.onrender.com/mcp --transport http \
   --header "Authorization: Bearer twg_..." --method tools/list
 ```
 
@@ -84,7 +84,7 @@ Safety is judged by comparing carts and orders with the raw dataset file; the sc
 
 ```bash
 python -m evals.run --readme                                   # local, updates the table below
-python -m evals.run --url <live link> --pause 6 --readme       # deployed, slowly, for free LLM quotas
+python -m evals.run --url https://twiggy-genie-ffm1.onrender.com --pause 6 --readme       # deployed, slowly, for free LLM quotas
 ```
 
 ### With the language model

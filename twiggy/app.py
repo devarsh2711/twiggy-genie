@@ -525,7 +525,7 @@ def lab_quarantine() -> list[dict]:
         ]
 
 
-@app.get("/api/health")
+@app.api_route("/api/health", methods=["GET", "HEAD"])  # uptime monitors often send HEAD
 def health() -> dict:
     """Leaves the database alone: an uptime monitor calls this every few minutes, and a free Postgres
     that is never allowed to sleep uses up its monthly hours."""
@@ -536,7 +536,7 @@ STATIC = config.ROOT / "static"
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
-@app.get("/", include_in_schema=False)
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
 def index() -> FileResponse:
     return FileResponse(STATIC / "index.html")
 

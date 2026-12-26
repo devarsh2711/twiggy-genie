@@ -159,3 +159,8 @@ def test_group_order(server, client):
     order = host.http.post("/api/orders", json={"confirmation_id": shown["confirmation_id"]}).json()
     assert {i["added_by"] for i in order["items"]} == {None, "Ravi"}
     assert friend.get("").status_code in (404, 307)  # the link closes with the order
+
+
+def test_uptime_monitors_can_use_head(server):
+    assert httpx.head(f"{server}/api/health").status_code == 200
+    assert httpx.head(server).status_code == 200
