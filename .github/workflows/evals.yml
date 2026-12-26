@@ -1,9 +1,8 @@
 # Runs the evals against the live deployment, in public, so anyone can check the numbers.
+# Prices are Gemini 3.5 Flash-Lite's paid rates, in rupees per million tokens. The free tier costs nothing.
 name: Evals
 on:
   workflow_dispatch:
-  push:
-    paths: [".github/workflows/evals.yml"]
 jobs:
   evals:
     runs-on: ubuntu-latest
@@ -13,7 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - run: pip install httpx
-      - run: python -m evals.run --url https://twiggy-genie-ffm1.onrender.com --pause 12
+      - run: python -m evals.run --url https://twiggy-genie-ffm1.onrender.com --pause 12 --price-in 28 --price-out 231
       - if: always()
         run: python -c "import json; print(json.load(open('evals/results.json'))['summary'])" >> "$GITHUB_STEP_SUMMARY"
       - if: always()

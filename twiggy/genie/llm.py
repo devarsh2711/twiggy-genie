@@ -31,7 +31,9 @@ Cart: {cart}
 How to work:
 - Act when the request gives you something to go on: search, choose the best match, add it to the cart.
 - If the exact dish does not exist or is unsafe for the user, do not add a substitute. Say why in one sentence and
-  offer two or three safe alternatives with prices.
+  offer two or three safe alternatives with prices. End by asking which one they would like.
+- Keep the quantity the user asked for, also when they accept an alternative: "10 paneer biryanis", then "the first
+  one", means 10 of it. Going over budget is the user's decision, so say it, but do not cut the quantity.
 - Ask one short question only if you cannot tell what to search for.
 - "For two" means quantity 2. A budget covers the whole order, so quantity x price must fit in it.
 - "Less spicy" means a lower spice level than the dish it replaces. For a swap, look at the same restaurant's menu
@@ -112,6 +114,18 @@ def compact(tool: str, data: dict) -> str:
     return json.dumps(data, ensure_ascii=False)
 
 
+def _slim(schema):
+    """Drop what a model does not need from a JSON schema. The tools are sent with every step, so it adds up."""
+    if isinstance(schema, list):
+        return [_slim(x) for x in schema]
+    if not isinstance(schema, dict):
+        return schema
+    options = [x for x in schema.get("anyOf", []) if x != {"type": "null"}]
+    if len(options) == 1:  # "X or null, default null" is just an optional X
+        schema = {**{k: v for k, v in schema.items() if k not in ("anyOf", "default")}, **options[0]}
+    return {k: _slim(v) for k, v in schema.items() if not (k == "title" and isinstance(v, str))}
+
+
 async def _tools(turn: Turn, message: str) -> list[dict]:
     hidden = set(HIDDEN_TOOLS)
     if not re.search(r"cancel|radd|रद्द", message, re.I):
@@ -120,7 +134,7 @@ async def _tools(turn: Turn, message: str) -> list[dict]:
     return [
         {
             "type": "function",
-            "function": {"name": t.name, "description": t.description, "parameters": t.input_schema},
+            "function": {"name": t.name, "description": t.description, "parameters": _slim(t.input_schema)},
         }
         for t in listed.tools
         if t.name not in hidden
