@@ -54,6 +54,10 @@ class Turn:
         self.order: dict | None = None
         self.stats = {"tool_calls": 0, "tokens_in": 0, "tokens_out": 0, "engine": "policy"}
 
+    async def ask_again(self, total: int) -> None:
+        """Tell the browser to show the buttons for a second yes."""
+        await self._emit("ask_again", {"total": total})
+
     async def say(self, text: str) -> None:
         self.reply += text
         await self._emit("text", {"text": text})
@@ -116,7 +120,8 @@ def summarise(tool: str, data: dict) -> str:
         return f"{data['order_id'][:10]}… is {data['status']}"
     if tool == "get_usual":
         return f"{len(data['usual'])} regular dishes"
-    return f"{sum(i['quantity'] for i in data['items'])} items, ₹{data['total']:,}"
+    count = sum(i["quantity"] for i in data["items"])
+    return f"{count} item{'' if count == 1 else 's'}, ₹{data['total']:,}"
 
 
 @asynccontextmanager

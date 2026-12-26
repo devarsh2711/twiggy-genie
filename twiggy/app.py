@@ -46,6 +46,16 @@ app.add_middleware(
 )
 
 
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "no-referrer"  # group and consent links carry ids
+    if not request.url.path.startswith("/docs"):
+        response.headers["Content-Security-Policy"] = "default-src 'self'; frame-ancestors 'none'"
+    return response
+
+
 @app.exception_handler(TwiggyError)
 async def twiggy_error(_request: Request, e: TwiggyError) -> JSONResponse:
     return JSONResponse(e.as_dict(), e.status)
@@ -157,6 +167,15 @@ def log_out(request: Request, response: Response) -> dict:
 def me(user_id: UserId) -> dict:
     with session() as s:
         return _profile_view(s.get(User, user_id))
+
+
+@app.get("/api/session")
+def who_is_here(request: Request) -> dict:
+    """Like /api/me, but "nobody" is a normal answer: the page asks this before anyone has signed in."""
+    try:
+        return {"user": me(current_user_id(request))}
+    except TwiggyError:
+        return {"user": None}
 
 
 @app.put("/api/me")

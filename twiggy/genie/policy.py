@@ -119,6 +119,17 @@ def is_no(message: str) -> bool:
     return bool(_NO.fullmatch(_plain(message)))
 
 
+_CHECKOUT = re.compile(
+    r"(?:please\s+)?(?:check ?out|review(?: my| the)? order|(?:place|preview|confirm)(?: my| the)? order|order (?:it|this)(?: now)?)"
+    r"(?:\s+(?:please|now))*[\s.!]*",
+    re.I,
+)
+
+
+def is_checkout(message: str) -> bool:
+    return bool(_CHECKOUT.fullmatch(message.strip()))
+
+
 _POINTS_BACK = re.compile(
     r"\b(?:make (?:it|that|them)|one more|another one|same (?:again|thing)|double (?:it|that)|"
     r"(?:remove|swap|replace|change) (?:it|that|this)|(?:ek|do|teen) aur|\d+ (?:more|of (?:them|those|it)))\b",

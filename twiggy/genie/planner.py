@@ -333,7 +333,10 @@ async def _swap(turn: Turn, line: dict, wanted: str, limits: Limits) -> None:
     if not dishes:
         await turn.say(f"{menu['restaurant']['name']} has nothing safe like that, so I left your {line['name']} as is.")
         return
-    best = max(dishes, key=lambda d: d["rating"])
+    limit = turn.cart["max_total"] or turn.cart["budget"]
+    others = turn.cart["total"] - line["line_total"]
+    affordable = [d for d in dishes if others + d["price"] * line["quantity"] <= limit]
+    best = max(affordable or dishes, key=lambda d: d["rating"])
     await turn.call("add_to_cart", dish_id=best["dish_id"], quantity=line["quantity"])
     await turn.call("update_cart", dish_id=line["dish_id"], quantity=0)
     turn.state["last_dish"] = best["dish_id"]

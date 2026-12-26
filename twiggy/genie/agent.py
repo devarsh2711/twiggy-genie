@@ -61,6 +61,8 @@ async def _run(turn: Turn, message: str, profile: dict, history: list[dict]) -> 
 
     limits = turn.limits = _limits_for_chat(state, message)
     await turn.call("view_cart")
+    if turn.cart["items"] and policy.is_checkout(message):
+        return await turn.say(_preview_text(await turn.call("preview_order"), False))
     has_context = bool(turn.cart["items"] or state.get("offers"))
     just_asked = state.pop("asked", False)
     question = policy.question_for(message, limits, planner.has_signal(limits.rest), has_context, just_asked)
@@ -116,6 +118,7 @@ async def _place(turn: Turn) -> None:
     except ToolFailed as e:
         if e.code == "SECOND_CONFIRMATION_REQUIRED":
             turn.state["pending"] = e.details["confirmation_id"]
+            await turn.ask_again(e.details["total"])
             return await turn.say(
                 f"Just checking once more: this comes to **₹{e.details['total']:,}**, which is above your usual "
                 "limit. Nothing is ordered yet. Shall I place it?"
