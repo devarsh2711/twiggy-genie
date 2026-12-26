@@ -26,11 +26,13 @@ Some behaviour that is easy to miss:
 - In a group order, one friend's allergy blocks that ingredient for the whole table. Diet stays personal.
 - It understands limits in Hinglish ("250 ke andar, moongfali mat dalna"), and there is voice input in Chrome.
 
-## Demo access
+## Test logins
 
-No login is needed: open the app, pick a diet, city and allergies, and press **Start ordering**. That makes a guest account
-with its own cart and orders. You can also sign up with any email and a password of 8 characters. For MCP, see the next
-section.
+| For | How |
+|---|---|
+| Web app, shared account | `demo@twiggy.test` / `twiggy-demo` (vegetarian, allergic to peanut, ₹500 budget, Bengaluru) |
+| Web app, your own guest account | Press **Start ordering** on the first page. No sign-up |
+| MCP | `POST /api/eval/token`, see [Getting a test token](#getting-a-test-token) |
 
 ## Feature status
 
@@ -162,6 +164,30 @@ names.
 
 A few intents have no exact answer in the data: there is no biryani in Bengaluru, Delhi or Pune, every Chinese dish has soy,
 and "Spice House 7" does not exist. Genie says so and suggests something close.
+
+## AI usage log
+
+Tool: Claude (Claude app). The commits it made are under its own name in the history.
+
+| Part | What AI did | How it was checked |
+|---|---|---|
+| Design and code | Claude proposed the design and wrote the backend, MCP server, agent, web app and tests from the brief | 101 automated tests on SQLite and Postgres |
+| Guardrails | Claude wrote them | 2,400 dishes added over MCP and compared with the raw dataset; the attacks in the Safety Lab |
+| Evals | Claude wrote the script and ran it | It reads the dataset itself and shares no code with the app. The first, worse runs are kept in `evals/` |
+| Docs | Claude drafted the README and ARCHITECTURE.md | Numbers come from the linked eval run |
+| Hosting | Claude created the Render service and the Neon project. Devarsh added the keys and set up monitoring | Orders placed on the live site |
+| Real client | Devarsh connected the Claude app to `/mcp` with OAuth | The connection shows on the Connect page |
+
+Where AI got it wrong, and what changed:
+
+- A "yes" to "Shall I replace your cart?" would have placed the older preview. A test caught it. A yes now counts only right
+  after its preview.
+- The id for the second confirmation was saved in a transaction that was then rolled back, so it could never be used.
+- A search for "dosa" returned a dessert shop with Dosa in its name.
+- The first live model never answered, and users waited 80 seconds for the fallback.
+- "10 paneer biryanis" became one portion. A stricter prompt did not fix it, code did.
+
+Where AI is not used at run time: reading a yes, placing orders, allergen and diet checks, budgets and confirmations.
 
 ## Limits
 

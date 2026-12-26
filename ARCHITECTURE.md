@@ -105,6 +105,47 @@ no tool returns the field at all: `description` in tool results is built from cu
 exists only to list the quarantined texts for people on the Safety Lab page. And if some text did get through, the worst it
 could do is change what is suggested: address, allergens and confirmation are outside a model's reach.
 
+## Data model
+
+```mermaid
+erDiagram
+    USERS ||--o{ TOKENS : "signs in with"
+    USERS ||--o| CARTS : has
+    USERS ||--o{ CONFIRMATIONS : "is shown"
+    USERS ||--o{ ORDERS : places
+    USERS ||--o| CONVERSATIONS : has
+    USERS ||--o{ GROUPS : hosts
+    RESTAURANTS ||--o{ DISHES : serves
+    CARTS ||--o{ CART_ITEMS : contains
+    DISHES ||--o{ CART_ITEMS : "is in"
+    CONFIRMATIONS ||--o| ORDERS : "is spent on"
+    ORDERS ||--o{ ORDER_ITEMS : contains
+    GROUPS ||--o{ GROUP_GUESTS : invites
+    GROUP_GUESTS ||--o{ CART_ITEMS : adds
+
+    USERS { string id PK
+            string diet
+            json allergens
+            int budget }
+    CARTS { string user_id PK
+            string restaurant_id FK
+            json avoid_allergens
+            int max_total }
+    CONFIRMATIONS { string id PK
+            string user_id FK
+            string cart_hash
+            bool needs_second_yes
+            float expires_at
+            float used_at }
+    ORDERS { string id PK
+            string confirmation_id UK
+            int total
+            float placed_at
+            float cancelled_at }
+```
+
+`oauth_clients` and `oauth_requests` are left out; they only serve the sign-in flow. The tables are in `twiggy/db.py`.
+
 ## Data and isolation
 
 - Every cart, order, confirmation and conversation has a `user_id`. Tools take the user from the token, never from an
@@ -117,6 +158,14 @@ could do is change what is suggested: address, allergens and confirmation are ou
 
 An order's stage is worked out from the time since it was placed. There is no background job to lose when a free host sleeps
 or restarts, and tests can ask for the state at any moment. The web app gets changes over server-sent events.
+
+## Trade-offs
+
+- The confirmation is checked in the database on every order. That costs a round trip and makes a double order impossible.
+- Merchant descriptions are dropped completely. Harmless ones are lost too, but there is no filter to get past.
+- Genie calls the MCP server over HTTP, not the Python functions. Each tool call is slower, and Genie gets no special route.
+- Order status is computed from the clock. It survives restarts, but a real kitchen could not push its own updates this way.
+- An allergy applies to the whole table in a group order. That can block a dish someone else could eat; it is the safer side.
 
 ## What to change next
 

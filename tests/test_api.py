@@ -10,6 +10,9 @@ import pytest
 from mcp import Client as McpClient
 from mcp.client.streamable_http import streamable_http_client
 
+from twiggy.config import ROOT
+from twiggy.seed import TEST_LOGIN, seed
+
 RPC = {"Accept": "application/json, text/event-stream"}
 
 
@@ -33,6 +36,13 @@ def test_accounts(server):
     assert signup(server, email=email)[2].json()["error"]["code"] == "EMAIL_TAKEN"
     http.post("/api/auth/logout")
     assert http.get("/api/me").status_code == 401
+
+
+def test_the_login_in_the_readme_works(server):
+    seed()  # a second start must not fail or create it twice
+    assert all(value in (ROOT / "README.md").read_text() for value in TEST_LOGIN.values())
+    r = httpx.post(f"{server}/api/auth/login", json=TEST_LOGIN)
+    assert r.status_code == 200 and r.json()["allergens"] == ["peanut"]
 
 
 def test_users_cannot_see_each_other(client):
