@@ -1,9 +1,13 @@
 [tool.ruff]
-line-length = 110
+line-length = 120
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
 ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+# Word lists and patterns are easier to read unbroken.
+"twiggy/genie/policy.py" = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

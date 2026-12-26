@@ -48,6 +48,15 @@ def normalise_diet(diet: str) -> str:
     return value
 
 
+def _known(word: str) -> set[str]:
+    for candidate in (word, word.removesuffix("s"), word.removesuffix("es")):
+        if candidate in _GROUPS:
+            return _GROUPS[candidate]
+        if candidate in _LOOKUP:
+            return {_LOOKUP[candidate]}
+    return set()
+
+
 def normalise_allergens(names: Iterable[str]) -> list[str]:
     """Map everyday words to the dataset's tags: "nuts" becomes peanut and tree_nut.
 
@@ -55,19 +64,11 @@ def normalise_allergens(names: Iterable[str]) -> list[str]:
     """
     found: set[str] = set()
     for name in names:
-        word = _slug(name)
-        if not word:
-            continue
-        candidates = (word, word.removesuffix("s"), word.removesuffix("es"))
-        for candidate in candidates:
-            if candidate in _GROUPS:
-                found |= _GROUPS[candidate]
-                break
-            if candidate in _LOOKUP:
-                found.add(_LOOKUP[candidate])
-                break
-        else:
-            found.add(word[:40])
+        phrase = _slug(name)
+        # "peanut butter" is unknown as a phrase, so its words are tried too. Over-matching is the safe side.
+        known = _known(phrase) or {tag for word in phrase.split("_") for tag in _known(word)}
+        if phrase:
+            found |= known or {phrase[:40]}
     return sorted(found)
 
 

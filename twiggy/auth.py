@@ -25,7 +25,8 @@ CITIES = {
 }
 _CITY_ALIASES = {"bangalore": "Bengaluru", "new delhi": "Delhi", "bombay": "Mumbai", "madras": "Chennai"}
 DAY = 86400
-TOKEN_DAYS = {"web": 14, "mcp": 90, "eval": 60, "oauth": 30}
+# "genie" tokens are made for one chat turn and revoked after it.
+TOKEN_DAYS = {"web": 14, "mcp": 90, "eval": 60, "oauth": 30, "genie": 0.01}
 
 # OWASP's argon2id minimum (19 MiB, 2 passes): the free host has 512 MB of memory.
 _hasher = PasswordHasher(memory_cost=19456, time_cost=2, parallelism=1)
