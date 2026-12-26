@@ -31,9 +31,7 @@ def _database_url() -> str:
 PORT = int(os.getenv("PORT", "8000"))
 DATABASE_URL = _database_url()
 # Render sets RENDER_EXTERNAL_URL by itself, so PUBLIC_URL is only needed on other hosts.
-PUBLIC_URL = (
-    os.getenv("PUBLIC_URL") or os.getenv("RENDER_EXTERNAL_URL") or f"http://localhost:{PORT}"
-).rstrip("/")
+PUBLIC_URL = (os.getenv("PUBLIC_URL") or os.getenv("RENDER_EXTERNAL_URL") or f"http://localhost:{PORT}").rstrip("/")
 # Genie is an ordinary MCP client of our own server; it connects over loopback.
 INTERNAL_MCP_URL = os.getenv("INTERNAL_MCP_URL", f"http://127.0.0.1:{PORT}/mcp")
 
